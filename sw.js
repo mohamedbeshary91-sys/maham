@@ -1,12 +1,9 @@
-var CACHE = 'mohamed-tasks-v1';
+var CACHE = 'mohamed-tasks-v2';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './icon-180.png'
+  './icon.svg'
 ];
 
 self.addEventListener('install', function (event) {
