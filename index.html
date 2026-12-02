@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مهام محمد</title>
+<meta name="theme-color" content="#4b5527">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+    background: #f5f0e1;
+    color: #33301f;
+    font-family: "Segoe UI", "Cairo", Tahoma, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-text-size-adjust: 100%;
+}
+.wrap {
+    max-width: 560px;
+    margin: 0 auto;
+    padding: 20px 16px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.hero {
+    background: #4b5527;
+    border-radius: 22px;
+    padding: 26px 22px;
+    text-align: center;
+    color: #f5f0e1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+}
+.hero h1 { margin: 0; font-size: 30px; font-weight: 700; color: #fdfbf3; }
+.hero .sub { margin: 0; font-size: 16px; color: #d9d3bd; }
+.count {
+    margin-top: 6px;
+    background: #f5f0e1;
+    color: #4b5527;
+    font-weight: 700;
+    font-size: 16px;
+    border-radius: 999px;
+    padding: 6px 18px;
+}
+.card {
+    background: #fffdf6;
+    border-radius: 20px;
+    padding: 18px;
+    box-shadow: 0 2px 10px rgba(75, 85, 39, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+.section { margin: 0; font-size: 19px; font-weight: 700; }
+.input {
+    font: inherit;
+    font-size: 18px;
+    color: #33301f;
+    background: #f9f5ea;
+    border: 1.5px solid #e2dbc4;
+    border-radius: 14px;
+    padding: 13px 16px;
+    width: 100%;
+    min-height: 52px;
+}
+.input:focus { outline: 2.5px solid #6b7a3a; outline-offset: -1px; }
+.input::placeholder { color: #a9a48e; }
+.date { max-width: 190px; }
+.addrow { display: flex; gap: 10px; align-items: stretch; }
+.addrow .input { flex: 1; min-width: 0; }
+.btn {
+    font: inherit;
+    font-size: 16px;
+    font-weight: 700;
+    border-radius: 14px;
+    border: 1.5px solid transparent;
+    padding: 12px 18px;
+    min-height: 52px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.btn:disabled { opacity: 0.45; }
+.btn-primary { background: #4b5527; color: #fdfbf3; flex: 1; }
+.btn-small { flex: 0 0 auto; }
+.btn-soft { background: #eeead8; color: #4b5527; border-color: #ddd6ba; }
+.btn-danger { background: #b3382c; color: #fdfbf3; }
+.tabs { display: flex; gap: 10px; }
+.tab {
+    flex: 1;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 700;
+    border-radius: 999px;
+    border: 1.5px solid #ddd6ba;
+    background: #fffdf6;
+    color: #4b5527;
+    padding: 13px 10px;
+    min-height: 52px;
+    cursor: pointer;
+}
+.tab-on { background: #4b5527; color: #fdfbf3; border-color: #4b5527; }
+.empty { margin: 0; font-size: 16px; color: #7a7560; text-align: center; }
+.tasks { display: flex; flex-direction: column; gap: 14px; }
+.task {
+    background: #fffdf6;
+    border-radius: 20px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 10px rgba(75, 85, 39, 0.08);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.taskhead { display: flex; flex-direction: column; gap: 4px; }
+.taskname { font-size: 20px; font-weight: 700; color: #2c2a18; overflow-wrap: anywhere; }
+.due { font-size: 15px; color: #7a7560; }
+.overdue { color: #b3382c; font-weight: 700; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions .btn { min-height: 46px; padding: 9px 14px; font-size: 15px; }
+.notes {
+    background: #f2edda;
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.note { display: flex; flex-direction: column; gap: 2px; padding-bottom: 8px; border-bottom: 1px solid #e0d9c0; }
+.note:last-child { border-bottom: none; padding-bottom: 0; }
+.notetext { font-size: 16px; overflow-wrap: anywhere; }
+.noteat { font-size: 13px; color: #8b866d; }
+.tip-text { margin: 0; font-size: 16px; color: #55523c; }
+.foot { margin: 0; font-size: 13px; color: #8b866d; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+    <header class="hero">
+        <h1>مهام محمد</h1>
+        <p class="sub">مهامك وملاحظاتك، محفوظة على جهازك بس.</p>
+        <span class="count" id="count"></span>
+    </header>
+
+    <section class="card" aria-label="مهمة جديدة">
+        <h2 class="section">➕ مهمة جديدة</h2>
+        <input class="input" id="name" type="text" placeholder="اسم المهمة" aria-label="اسم المهمة">
+        <div class="addrow">
+            <input class="input date" id="due" type="date" aria-label="معاد المهمة (اختياري)">
+            <button type="button" class="btn btn-primary" id="addBtn">ضيف المهمة</button>
+        </div>
+    </section>
+
+    <nav class="tabs" aria-label="عرض المهام">
+        <button type="button" class="tab tab-on" id="tabOpen">شغالة (0)</button>
+        <button type="button" class="tab" id="tabDone">خلصت (0)</button>
+    </nav>
+
+    <p class="empty" id="empty" hidden></p>
+    <div class="tasks" id="list"></div>
+
+    <section class="card" aria-label="على تليفونك">
+        <h2 class="section">📱 خليها زي أي تطبيق</h2>
+        <p class="tip-text">من متصفح كروم على تليفونك: اضغط النقط التلاتة ⋮ واختار "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق". هتلاقي أيقونته على شاشتك وتفتحه بضغطة واحدة.</p>
+    </section>
+
+    <p class="foot">مهامك وملاحظاتك متخزنة على الجهاز ده بس، ومفيش حاجة بتتبعت لأي حد. لو مسحت بيانات المتصفح، المهام هتتمسح معاها.</p>
+</div>
+
+<script>
+(function () {
+    'use strict';
+    var KEY = 'tasks.v1';
+    var tasks = [];
+    try { tasks = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { tasks = []; }
+
+    // Demo content for design checks only, when the URL ends with #demo
+    if (location.hash === '#demo' && tasks.length === 0) {
+        tasks = [
+            { id: 'd1', name: 'ادفع فاتورة الكهربا', due: '2026-12-01', done: false, createdAt: Date.now() - 86400000, notes: [{ text: 'اتصلت بخدمة العملاء، قالوا ادفع من فوري', at: Date.now() - 3600000 }] },
+            { id: 'd2', name: 'اشتري شنطة مدرسية', due: '', done: true, createdAt: Date.now() - 172800000, notes: [] }
+        ];
+    }
+
+    var tab = 'open';
+    var notesOpenFor = null;
+    var confirmDelete = null;
+
+    var el = function (id) { return document.getElementById(id); };
+    var nameInput = el('name');
+    var dueInput = el('due');
+
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch (e) {} }
+
+    function fmtDay(dateKey) {
+        var p = dateKey.split('-').map(Number);
+        return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(p[0], p[1] - 1, p[2]));
+    }
+    function fmtNoteTime(ts) {
+        return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(ts));
+    }
+    function todayKey() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
+    }
+    function openCountWord(n) {
+        if (n === 0) return 'مفيش مهام شغالة';
+        if (n === 1) return '1 مهمة شغالة';
+        if (n === 2) return '2 مهمتين شغالين';
+        if (n <= 10) return n + ' مهام شغالة';
+        return n + ' مهمة شغالة';
+    }
+    function esc(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function openTasks() {
+        return tasks.filter(function (t) { return !t.done; }).sort(function (a, b) {
+            return (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31') || b.createdAt - a.createdAt;
+        });
+    }
+    function doneTasks() {
+        return tasks.filter(function (t) { return t.done; }).sort(function (a, b) { return b.createdAt - a.createdAt; });
+    }
+
+    function render() {
+        var open = openTasks();
+        var done = doneTasks();
+        var shown = tab === 'open' ? open : done;
+        var today = todayKey();
+
+        el('count').textContent = openCountWord(open.length);
+        el('tabOpen').textContent = 'شغالة (' + open.length + ')';
+        el('tabDone').textContent = 'خلصت (' + done.length + ')';
+        el('tabOpen').className = tab === 'open' ? 'tab tab-on' : 'tab';
+        el('tabDone').className = tab === 'done' ? 'tab tab-on' : 'tab';
+
+        var empty = el('empty');
+        if (shown.length === 0) {
+            empty.hidden = false;
+            empty.textContent = tab === 'open' ? '🌱 مفيش مهام شغالة. ضيف أول مهمة من فوق.' : 'لسه مفيش مهام خلصت.';
+        } else {
+            empty.hidden = true;
+        }
+
+        var html = shown.map(function (task) {
+            var overdue = !task.done && task.due !== '' && task.due < today;
+            var h = '<article class="task">';
+            h += '<div class="taskhead"><span class="taskname">' + esc(task.name) + '</span>';
+            if (task.due !== '') {
+                h += '<span class="due' + (overdue ? ' overdue' : '') + '">' + (overdue ? '⚠️ متأخرة من ' : '🗓 ') + fmtDay(task.due) + '</span>';
+            }
+            h += '</div><div class="actions">';
+            h += '<button type="button" class="btn btn-soft" data-act="toggle" data-id="' + task.id + '">' + (task.done ? '↩️ رجّعها' : '✅ خلصتها') + '</button>';
+            h += '<button type="button" class="btn btn-soft" data-act="notes" data-id="' + task.id + '">📝 المتابعة (' + task.notes.length + ')</button>';
+            h += '<button type="button" class="btn ' + (confirmDelete === task.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + task.id + '">' + (confirmDelete === task.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            h += '</div>';
+            if (notesOpenFor === task.id) {
+                h += '<div class="notes"><div class="addrow">';
+                h += '<input class="input" id="noteInput" type="text" placeholder="ملاحظة متابعة جديدة" aria-label="ملاحظة متابعة جديدة">';
+                h += '<button type="button" class="btn btn-primary btn-small" data-act="addnote" data-id="' + task.id + '">ضيف</button>';
+                h += '</div>';
+                if (task.notes.length === 0) {
+                    h += '<p class="empty">كل مرة ترجع للمهمة دي، سجّل اللي حصل هنا.</p>';
+                }
+                task.notes.forEach(function (note) {
+                    h += '<div class="note"><span class="notetext">' + esc(note.text) + '</span><span class="noteat">' + fmtNoteTime(note.at) + '</span></div>';
+                });
+                h += '</div>';
+            }
+            h += '</article>';
+            return h;
+        }).join('');
+        el('list').innerHTML = html;
+    }
+
+    function addTask() {
+        var trimmed = nameInput.value.trim();
+        if (!trimmed) return;
+        tasks.unshift({ id: 't-' + Date.now(), name: trimmed, due: dueInput.value, done: false, createdAt: Date.now(), notes: [] });
+        nameInput.value = '';
+        dueInput.value = '';
+        save();
+        render();
+    }
+
+    el('addBtn').addEventListener('click', addTask);
+    nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') addTask(); });
+    el('tabOpen').addEventListener('click', function () { tab = 'open'; render(); });
+    el('tabDone').addEventListener('click', function () { tab = 'done'; render(); });
+
+    el('list').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var task = tasks.filter(function (t) { return t.id === id; })[0];
+        if (!task) return;
+        if (act === 'toggle') {
+            task.done = !task.done;
+            save(); render();
+        } else if (act === 'notes') {
+            notesOpenFor = notesOpenFor === id ? null : id;
+            render();
+            var ni = el('noteInput');
+            if (ni) {
+                ni.focus();
+                ni.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') addNote(id); });
+            }
+        } else if (act === 'del') {
+            if (confirmDelete !== id) { confirmDelete = id; render(); return; }
+            tasks = tasks.filter(function (t) { return t.id !== id; });
+            confirmDelete = null;
+            save(); render();
+        } else if (act === 'addnote') {
+            addNote(id);
+        }
+    });
+
+    function addNote(id) {
+        var ni = el('noteInput');
+        if (!ni) return;
+        var trimmed = ni.value.trim();
+        if (!trimmed) return;
+        var task = tasks.filter(function (t) { return t.id === id; })[0];
+        if (!task) return;
+        task.notes.unshift({ text: trimmed, at: Date.now() });
+        save();
+        render();
+        notesOpenFor = id;
+        render();
+    }
+
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js').catch(function () {});
+    }
+
+    render();
+})();
+</script>
+</body>
+</html>
