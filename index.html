@@ -255,13 +255,25 @@ input[type="date"] { direction: ltr; text-align: right; }
 .navbtn .ic { font-size: 22px; line-height: 1.2; }
 .navbtn.nav-on { background: #4b5527; color: #fdfbf3; }
 .view[hidden] { display: none; }
+
+/* ---------- الختمة: قارئ المصحف ---------- */
+.kstatus { text-align: center; font-weight: 700; color: #4b5527; margin: 4px 0 0; }
+.kdone { text-align: center; font-size: 20px; font-weight: 800; color: #4b5527; margin: 6px 0 12px; line-height: 1.9; }
+.krtop { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.krtop .btn { flex: 0 0 auto; min-height: 44px; }
+.krinfo { flex: 1; text-align: center; font-weight: 700; color: #4b5527; font-size: 14px; line-height: 1.7; }
+.krwrap { background: #fffdf6; border: 1.5px solid #e2dbc4; border-radius: 16px; padding: 6px; }
+.krwrap img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.krnav { display: flex; gap: 10px; margin-top: 10px; }
+.krnav .btn { min-height: 54px; font-size: 17px; flex: 1; }
+select.input { width: 100%; appearance: auto; }
 </style>
 </head>
 <body>
 <div class="wrap">
     <header class="hero">
         <h1>محمد محمود</h1>
-        <p class="sub" id="heroSub">مهامك وعاداتك ويومياتك وأورادك، محفوظة على جهازك بس.</p>
+        <p class="sub" id="heroSub">مهامك وعاداتك ويومياتك وأورادك وختمتك، محفوظة على جهازك بس.</p>
         <span class="count" id="count"></span>
     </header>
 
@@ -387,6 +399,58 @@ input[type="date"] { direction: ltr; text-align: right; }
         </div>
     </div>
 
+    <!-- ===================== الختمة ===================== -->
+    <div class="view" id="view-khatma" hidden>
+        <div id="khatmaHome">
+            <section class="card" aria-label="ختمة القرآن الكريم">
+                <h2 class="section">📖 ختمة القرآن الكريم</h2>
+                <p class="tip-text">مصحف المدينة النبوية، طبعة مجمع الملك فهد لطباعة المصحف الشريف، 604 صفحات. كل ما تقرأ، التطبيق بيفتكر مكانك ويرجعلك له.</p>
+                <div class="gbar" style="margin:10px 0 6px"><span id="khatmaBar"></span></div>
+                <p class="kstatus" id="khatmaStatus"></p>
+                <div class="addrow" style="margin-top:12px">
+                    <button type="button" class="btn btn-primary" id="khatmaContinue"></button>
+                </div>
+                <div class="addrow" style="margin-top:10px">
+                    <button type="button" class="btn btn-soft" id="khatmaFirst">⏮ ابدأ من أول المصحف</button>
+                </div>
+                <div id="khatmaDone" hidden style="margin-top:14px">
+                    <p class="kdone">ما شاء الله، ختمت المصحف كامل 🎉<br>تقبل الله منك وجعله في ميزان حسناتك.</p>
+                    <button type="button" class="btn btn-primary" id="khatmaNew">🌱 ابدأ ختمة جديدة</button>
+                </div>
+            </section>
+            <section class="card" aria-label="الذهاب إلى مكان في المصحف">
+                <h2 class="section">🔖 روح لأي مكان في المصحف</h2>
+                <select class="input" id="jumpSurah" aria-label="اختيار السورة"></select>
+                <div class="addrow" style="margin-top:10px">
+                    <select class="input" id="jumpJuz" aria-label="اختيار الجزء"></select>
+                    <input class="input num" id="jumpPage" type="number" min="1" max="604" inputmode="numeric" placeholder="الصفحة" aria-label="رقم الصفحة">
+                </div>
+            </section>
+            <section class="card" aria-label="القراءة بدون إنترنت">
+                <h2 class="section">⬇️ القراءة من غير نت</h2>
+                <p class="tip-text">حمّل صفحات المصحف كلها مرة واحدة (حوالي 50 ميجا) وهتفضل محفوظة على جهازك، تقرأ منها حتى من غير إنترنت.</p>
+                <div class="gbar" style="margin:10px 0 6px"><span id="dlBar"></span></div>
+                <p class="kstatus" id="dlStatus"></p>
+                <div class="addrow" style="margin-top:10px">
+                    <button type="button" class="btn btn-soft" id="dlAll">⬇️ حمّل المصحف كامل</button>
+                </div>
+            </section>
+        </div>
+        <div id="khatmaReader" hidden>
+            <div class="krtop">
+                <button type="button" class="btn btn-soft" id="krBack">رجوع →</button>
+                <span class="krinfo" id="krInfo"></span>
+            </div>
+            <div class="krwrap">
+                <img id="krImg" alt="صفحة من مصحف المدينة">
+            </div>
+            <div class="krnav">
+                <button type="button" class="btn btn-soft" id="krPrev">السابقة ▶</button>
+                <button type="button" class="btn btn-primary" id="krNext">التالية ◀</button>
+            </div>
+        </div>
+    </div>
+
     <section class="card" aria-label="على تليفونك">
         <h2 class="section">📱 خليه زي أي تطبيق</h2>
         <p class="tip-text">من متصفح كروم على تليفونك: اضغط النقط التلاتة ⋮ واختار "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق". هتلاقي أيقونته على شاشتك وتفتحه بضغطة واحدة.</p>
@@ -400,6 +464,7 @@ input[type="date"] { direction: ltr; text-align: right; }
     <button type="button" class="navbtn" data-view="habits"><span class="ic">🌱</span><span>العادات</span></button>
     <button type="button" class="navbtn" data-view="journal"><span class="ic">📔</span><span>اليوميات</span></button>
     <button type="button" class="navbtn" data-view="awrad"><span class="ic">📿</span><span>الأذكار</span></button>
+    <button type="button" class="navbtn" data-view="khatma"><span class="ic">📖</span><span>الختمة</span></button>
 </nav>
 
 <script>
@@ -500,11 +565,12 @@ input[type="date"] { direction: ltr; text-align: right; }
         tasks: 'مفيش مهام شغالة',
         habits: 'العادات',
         journal: 'اليوميات',
-        awrad: 'الأوراد والأذكار'
+        awrad: 'الأوراد والأذكار',
+        khatma: 'الختمة'
     };
     function switchView(v) {
         currentView = v;
-        ['tasks', 'habits', 'journal', 'awrad'].forEach(function (name) {
+        ['tasks', 'habits', 'journal', 'awrad', 'khatma'].forEach(function (name) {
             el('view-' + name).hidden = name !== v;
         });
         document.querySelectorAll('.navbtn').forEach(function (b) {
@@ -1242,7 +1308,147 @@ input[type="date"] { direction: ltr; text-align: right; }
         awrad = [{ id: 'w1', name: 'الاستغفار', target: 100, counts: counts }, { id: 'w2', name: 'أذكار الصباح', target: 1, counts: {} }];
     }
 
-    var demoView = location.hash.match(/^#demo-(habits|journal|awrad)$/);
+
+    // ===================== الختمة: مصحف المدينة =====================
+    var KH_TOTAL = 604;
+    var KH_CACHE = 'mushaf-pages-v1';
+    var KH_IMG = 'https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images@w1024/w1024_page';
+    var KH_SURAHS = [[1, "الفاتحة", 1], [2, "البقرة", 2], [3, "آل عمران", 50], [4, "النساء", 77], [5, "المائدة", 106], [6, "الأنعام", 128], [7, "الأعراف", 151], [8, "الأنفال", 177], [9, "التوبة", 187], [10, "يونس", 208], [11, "هود", 221], [12, "يوسف", 235], [13, "الرعد", 249], [14, "ابراهيم", 255], [15, "الحجر", 262], [16, "النحل", 267], [17, "الإسراء", 282], [18, "الكهف", 293], [19, "مريم", 305], [20, "طه", 312], [21, "الأنبياء", 322], [22, "الحج", 332], [23, "المؤمنون", 342], [24, "النور", 350], [25, "الفرقان", 359], [26, "الشعراء", 367], [27, "النمل", 377], [28, "القصص", 385], [29, "العنكبوت", 396], [30, "الروم", 404], [31, "لقمان", 411], [32, "السجدة", 415], [33, "الأحزاب", 418], [34, "سبإ", 428], [35, "فاطر", 434], [36, "يس", 440], [37, "الصافات", 446], [38, "ص", 453], [39, "الزمر", 458], [40, "غافر", 467], [41, "فصلت", 477], [42, "الشورى", 483], [43, "الزخرف", 489], [44, "الدخان", 496], [45, "الجاثية", 499], [46, "الأحقاف", 502], [47, "محمد", 507], [48, "الفتح", 511], [49, "الحجرات", 515], [50, "ق", 518], [51, "الذاريات", 520], [52, "الطور", 523], [53, "النجم", 526], [54, "القمر", 528], [55, "الرحمن", 531], [56, "الواقعة", 534], [57, "الحديد", 537], [58, "المجادلة", 542], [59, "الحشر", 545], [60, "الممتحنة", 549], [61, "الصف", 551], [62, "الجمعة", 553], [63, "المنافقون", 554], [64, "التغابن", 556], [65, "الطلاق", 558], [66, "التحريم", 560], [67, "الملك", 562], [68, "القلم", 564], [69, "الحاقة", 566], [70, "المعارج", 568], [71, "نوح", 570], [72, "الجن", 572], [73, "المزمل", 574], [74, "المدثر", 575], [75, "القيامة", 577], [76, "الانسان", 578], [77, "المرسلات", 580], [78, "النبإ", 582], [79, "النازعات", 583], [80, "عبس", 585], [81, "التكوير", 586], [82, "الإنفطار", 587], [83, "المطففين", 587], [84, "الإنشقاق", 589], [85, "البروج", 590], [86, "الطارق", 591], [87, "الأعلى", 591], [88, "الغاشية", 592], [89, "الفجر", 593], [90, "البلد", 594], [91, "الشمس", 595], [92, "الليل", 595], [93, "الضحى", 596], [94, "الشرح", 596], [95, "التين", 597], [96, "العلق", 597], [97, "القدر", 598], [98, "البينة", 598], [99, "الزلزلة", 599], [100, "العاديات", 599], [101, "القارعة", 600], [102, "التكاثر", 600], [103, "العصر", 601], [104, "الهمزة", 601], [105, "الفيل", 601], [106, "قريش", 602], [107, "الماعون", 602], [108, "الكوثر", 602], [109, "الكافرون", 603], [110, "النصر", 603], [111, "المسد", 603], [112, "الإخلاص", 604], [113, "الفلق", 604], [114, "الناس", 604]];
+    var KH_JUZZ = [1, 22, 42, 62, 82, 102, 121, 142, 162, 182, 201, 222, 242, 262, 282, 302, 322, 342, 362, 382, 402, 422, 442, 462, 482, 502, 522, 542, 562, 582];
+    var kh = load('khatma.v1', null);
+    if (!kh || typeof kh.last !== 'number') kh = { last: 1, max: 1, khatmas: 0, dl: 0 };
+    var khDlRunning = false;
+
+    function khSave() { persist('khatma.v1', kh); }
+    function khUrl(n) { return KH_IMG + ('00' + n).slice(-3) + '.png'; }
+    function khSurahOf(n) {
+        var cur = KH_SURAHS[0];
+        for (var i = 0; i < KH_SURAHS.length; i++) {
+            if (KH_SURAHS[i][2] <= n) cur = KH_SURAHS[i]; else break;
+        }
+        return cur;
+    }
+    function khJuzOf(n) {
+        var j = 1;
+        for (var i = 0; i < KH_JUZZ.length; i++) {
+            if (KH_JUZZ[i] <= n) j = i + 1; else break;
+        }
+        return j;
+    }
+    function khGoto(n) {
+        n = Math.round(Number(n) || 1);
+        if (n < 1) n = 1;
+        if (n > KH_TOTAL) n = KH_TOTAL;
+        var wasMax = kh.max;
+        kh.last = n;
+        if (n > kh.max) kh.max = n;
+        khSave();
+        if (n === KH_TOTAL && wasMax < KH_TOTAL) {
+            bigDing();
+            toast('ما شاء الله، وصلت لآخر صفحة في المصحف 🎉', true);
+        }
+        khShowPage();
+    }
+    function khShowPage() {
+        el('khatmaHome').hidden = true;
+        el('khatmaReader').hidden = false;
+        var img = el('krImg');
+        img.src = khUrl(kh.last);
+        img.alt = 'صفحة ' + kh.last + ' من مصحف المدينة';
+        el('krInfo').textContent = 'صفحة ' + kh.last + ' من ' + KH_TOTAL + ' • الجزء ' + khJuzOf(kh.last) + ' • سورة ' + khSurahOf(kh.last)[1];
+        el('krPrev').disabled = kh.last <= 1;
+        el('krNext').disabled = kh.last >= KH_TOTAL;
+        if (kh.last < KH_TOTAL) { var pre = new Image(); pre.src = khUrl(kh.last + 1); }
+        window.scrollTo(0, 0);
+    }
+    function khBack() {
+        el('khatmaReader').hidden = true;
+        el('khatmaHome').hidden = false;
+        renderKhatmaHome();
+        window.scrollTo(0, 0);
+    }
+    function renderKhatmaHome() {
+        var pct = Math.floor(kh.max / KH_TOTAL * 100);
+        el('khatmaBar').style.width = pct + '%';
+        var st = 'وصلت للصفحة ' + kh.max + ' من ' + KH_TOTAL + ' (' + pct + '٪)';
+        if (kh.khatmas > 0) st = 'ختمت المصحف ' + kh.khatmas + (kh.khatmas === 1 ? ' مرة' : kh.khatmas === 2 ? ' مرتين' : ' مرات') + ' 🎉 — ' + st;
+        el('khatmaStatus').textContent = st;
+        var done = kh.max >= KH_TOTAL;
+        el('khatmaDone').hidden = !done;
+        el('khatmaContinue').hidden = done;
+        if (!done) el('khatmaContinue').textContent = '📖 أكمل القراءة من صفحة ' + kh.last;
+        khRenderDl();
+    }
+    function khRenderDl() {
+        el('dlBar').style.width = Math.floor(kh.dl / KH_TOTAL * 100) + '%';
+        el('dlAll').disabled = khDlRunning || kh.dl >= KH_TOTAL;
+        el('dlAll').textContent = khDlRunning ? '⏳ بيحمّل…' : (kh.dl >= KH_TOTAL ? '✅ المصحف كامل على جهازك' : kh.dl > 0 ? '⬇️ كمّل تحميل المصحف' : '⬇️ حمّل المصحف كامل');
+        el('dlStatus').textContent = kh.dl >= KH_TOTAL ? 'كل الصفحات محفوظة، تقدر تقرأ من غير نت ✅' : kh.dl > 0 ? 'اتحمّل ' + kh.dl + ' من ' + KH_TOTAL + ' صفحة' : '';
+    }
+    function khDownloadAll() {
+        if (khDlRunning || kh.dl >= KH_TOTAL) return;
+        khDlRunning = true;
+        khRenderDl();
+        var i = kh.dl + 1;
+        function step() {
+            if (i > KH_TOTAL) {
+                khDlRunning = false;
+                khRenderDl();
+                ding();
+                toast('اتحمّل المصحف كامل ✅', false);
+                return;
+            }
+            fetch(khUrl(i)).then(function (r) {
+                if (!r || !r.ok) throw new Error('net');
+                return caches.open(KH_CACHE).then(function (c) { return c.put(khUrl(i), r); });
+            }).then(function () {
+                kh.dl = i;
+                khSave();
+                if (i % 10 === 0 || i === KH_TOTAL) khRenderDl();
+                i++;
+                step();
+            }).catch(function () {
+                khDlRunning = false;
+                kh.dl = i - 1;
+                khSave();
+                khRenderDl();
+                el('dlStatus').textContent = 'التحميل وقف عند صفحة ' + i + '. اتأكد من النت واضغط الزرار تاني، هيكمل من مكانه.';
+            });
+        }
+        step();
+    }
+
+    (function khInit() {
+        var ss = el('jumpSurah');
+        var h = '<option value="">📖 اختار السورة…</option>';
+        KH_SURAHS.forEach(function (s2) { h += '<option value="' + s2[2] + '">' + s2[0] + '. ' + esc(s2[1]) + '</option>'; });
+        ss.innerHTML = h;
+        var jj = el('jumpJuz');
+        var hj = '<option value="">🕌 اختار الجزء…</option>';
+        for (var i = 1; i <= 30; i++) hj += '<option value="' + KH_JUZZ[i - 1] + '">الجزء ' + i + '</option>';
+        jj.innerHTML = hj;
+        ss.addEventListener('change', function () { if (this.value) { khGoto(+this.value); this.value = ''; } });
+        jj.addEventListener('change', function () { if (this.value) { khGoto(+this.value); this.value = ''; } });
+        el('jumpPage').addEventListener('change', function () { if (this.value) { khGoto(+this.value); this.value = ''; } });
+        el('khatmaContinue').addEventListener('click', function () { khGoto(kh.last); });
+        el('khatmaFirst').addEventListener('click', function () { khGoto(1); });
+        el('khatmaNew').addEventListener('click', function () {
+            kh.khatmas++; kh.last = 1; kh.max = 1; khSave();
+            khGoto(1);
+        });
+        el('krBack').addEventListener('click', khBack);
+        el('krNext').addEventListener('click', function () { khGoto(kh.last + 1); });
+        el('krPrev').addEventListener('click', function () { khGoto(kh.last - 1); });
+        el('krImg').addEventListener('click', function (e) {
+            var r = this.getBoundingClientRect();
+            var x = e.clientX - r.left;
+            if (x < r.width * 0.35) khGoto(kh.last + 1);
+            else if (x > r.width * 0.65) khGoto(kh.last - 1);
+        });
+        el('dlAll').addEventListener('click', khDownloadAll);
+    })();
+
+    var demoView = location.hash.match(/^#demo-(habits|journal|awrad|khatma)$/);
 
     function renderAll() {
         renderTasks();
@@ -1252,6 +1458,7 @@ input[type="date"] { direction: ltr; text-align: right; }
         renderTasbih();
         renderDhikrGroups();
         renderSummary();
+        renderKhatmaHome();
     }
 
     if ('serviceWorker' in navigator) {
