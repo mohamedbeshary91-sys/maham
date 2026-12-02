@@ -1,4 +1,4 @@
-var CACHE = 'mohamed-tasks-v3';
+var CACHE = 'mohamed-tasks-v4';
 var ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,26 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+
+  // الصفحات: الشبكة أولاً عشان التحديثات توصل فوراً، والكاش احتياطي أوفلاين
+  if (event.request.mode === 'navigate') {
+    event.respondWith(
+      fetch(event.request).then(function (response) {
+        if (response && response.ok) {
+          var copy = response.clone();
+          caches.open(CACHE).then(function (cache) { cache.put('./index.html', copy); });
+        }
+        return response;
+      }).catch(function () {
+        return caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
+          return cached || caches.match('./index.html');
+        });
+      })
+    );
+    return;
+  }
+
+  // باقي الملفات (الأيقونة والمانيفست): الكاش أولاً للسرعة
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then(function (cached) {
       if (cached) return cached;
