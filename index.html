@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>مهام محمد</title>
+<title>محمد محمود</title>
 <meta name="theme-color" content="#4b5527">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -21,7 +21,7 @@ body {
 .wrap {
     max-width: 560px;
     margin: 0 auto;
-    padding: 20px 16px 32px;
+    padding: 20px 16px 120px;
     display: flex;
     flex-direction: column;
     gap: 18px;
@@ -29,7 +29,7 @@ body {
 .hero {
     background: #4b5527;
     border-radius: 22px;
-    padding: 26px 22px;
+    padding: 24px 22px;
     text-align: center;
     color: #f5f0e1;
     display: flex;
@@ -69,9 +69,11 @@ body {
     width: 100%;
     min-height: 52px;
 }
+textarea.input { min-height: 140px; resize: vertical; }
 .input:focus { outline: 2.5px solid #6b7a3a; outline-offset: -1px; }
 .input::placeholder { color: #a9a48e; }
 .date { max-width: 190px; }
+.num { max-width: 150px; }
 .addrow { display: flex; gap: 10px; align-items: stretch; }
 .addrow .input { flex: 1; min-width: 0; }
 .btn {
@@ -106,7 +108,7 @@ body {
 }
 .tab-on { background: #4b5527; color: #fdfbf3; border-color: #4b5527; }
 .empty { margin: 0; font-size: 16px; color: #7a7560; text-align: center; }
-.tasks { display: flex; flex-direction: column; gap: 14px; }
+.items { display: flex; flex-direction: column; gap: 14px; }
 .task {
     background: #fffdf6;
     border-radius: 20px;
@@ -120,6 +122,17 @@ body {
 .taskname { font-size: 20px; font-weight: 700; color: #2c2a18; overflow-wrap: anywhere; }
 .due { font-size: 15px; color: #7a7560; }
 .overdue { color: #b3382c; font-weight: 700; }
+.streak {
+    display: inline-block;
+    background: #eeead8;
+    color: #4b5527;
+    font-weight: 700;
+    font-size: 15px;
+    border-radius: 999px;
+    padding: 4px 14px;
+}
+.streak-hot { background: #4b5527; color: #fdfbf3; }
+.progress { font-size: 16px; color: #55523c; font-weight: 700; }
 .actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .actions .btn { min-height: 46px; padding: 9px 14px; font-size: 15px; }
 .notes {
@@ -136,78 +149,148 @@ body {
 .noteat { font-size: 13px; color: #8b866d; }
 .tip-text { margin: 0; font-size: 16px; color: #55523c; }
 .foot { margin: 0; font-size: 13px; color: #8b866d; text-align: center; }
+.navbar {
+    position: fixed;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    background: #fffdf6;
+    border-top: 1.5px solid #e2dbc4;
+    display: flex;
+    padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+    gap: 6px;
+    z-index: 50;
+}
+.navbtn {
+    flex: 1;
+    font: inherit;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    border: none;
+    background: transparent;
+    color: #7a7560;
+    font-size: 15px;
+    font-weight: 700;
+    border-radius: 14px;
+    padding: 8px 4px;
+    min-height: 58px;
+    cursor: pointer;
+}
+.navbtn .ic { font-size: 22px; line-height: 1.2; }
+.navbtn.nav-on { background: #4b5527; color: #fdfbf3; }
+.view[hidden] { display: none; }
 </style>
 </head>
 <body>
 <div class="wrap">
     <header class="hero">
-        <h1>مهام محمد</h1>
-        <p class="sub">مهامك وملاحظاتك، محفوظة على جهازك بس.</p>
+        <h1>محمد محمود</h1>
+        <p class="sub" id="heroSub">مهامك وعاداتك ويومياتك وأورادك، محفوظة على جهازك بس.</p>
         <span class="count" id="count"></span>
     </header>
 
-    <section class="card" aria-label="مهمة جديدة">
-        <h2 class="section">➕ مهمة جديدة</h2>
-        <input class="input" id="name" type="text" placeholder="اسم المهمة" aria-label="اسم المهمة">
-        <div class="addrow">
-            <input class="input date" id="due" type="date" aria-label="معاد المهمة (اختياري)">
-            <button type="button" class="btn btn-primary" id="addBtn">ضيف المهمة</button>
-        </div>
-    </section>
+    <!-- ===================== المهام ===================== -->
+    <div class="view" id="view-tasks">
+        <section class="card" aria-label="مهمة جديدة">
+            <h2 class="section">➕ مهمة جديدة</h2>
+            <input class="input" id="name" type="text" placeholder="اسم المهمة" aria-label="اسم المهمة">
+            <div class="addrow">
+                <input class="input date" id="due" type="date" aria-label="معاد المهمة (اختياري)">
+                <button type="button" class="btn btn-primary" id="addBtn">ضيف المهمة</button>
+            </div>
+        </section>
 
-    <nav class="tabs" aria-label="عرض المهام">
-        <button type="button" class="tab tab-on" id="tabOpen">شغالة (0)</button>
-        <button type="button" class="tab" id="tabDone">خلصت (0)</button>
-    </nav>
+        <nav class="tabs" aria-label="عرض المهام" style="margin-top:18px">
+            <button type="button" class="tab tab-on" id="tabOpen">شغالة (0)</button>
+            <button type="button" class="tab" id="tabDone">خلصت (0)</button>
+        </nav>
 
-    <p class="empty" id="empty" hidden></p>
-    <div class="tasks" id="list"></div>
+        <p class="empty" id="empty" hidden style="margin-top:14px"></p>
+        <div class="items" id="list" style="margin-top:14px"></div>
+    </div>
+
+    <!-- ===================== العادات ===================== -->
+    <div class="view" id="view-habits" hidden>
+        <section class="card" aria-label="عادة جديدة">
+            <h2 class="section">🌱 عادة جديدة</h2>
+            <div class="addrow">
+                <input class="input" id="habitName" type="text" placeholder="اسم العادة، مثال: مشي نص ساعة" aria-label="اسم العادة">
+                <button type="button" class="btn btn-primary" id="habitAdd">ضيف</button>
+            </div>
+            <p class="tip-text">كل يوم تعمل العادة، اضغط "تمت النهاردة". التطبيق بيعدّ الأيام الورا بعضها (السلسلة).</p>
+        </section>
+        <p class="empty" id="habitsEmpty" hidden style="margin-top:14px"></p>
+        <div class="items" id="habitsList" style="margin-top:14px"></div>
+    </div>
+
+    <!-- ===================== اليوميات ===================== -->
+    <div class="view" id="view-journal" hidden>
+        <section class="card" aria-label="يومية النهاردة">
+            <h2 class="section" id="journalTodayTitle">📔 يومية النهاردة</h2>
+            <textarea class="input" id="journalText" placeholder="اكتب اللي حصل النهاردة، اللي حسيته، أو أي حاجة عايز تفتكرها..." aria-label="يومية النهاردة"></textarea>
+            <button type="button" class="btn btn-primary" id="journalSave">احفظ اليومية</button>
+        </section>
+        <p class="empty" id="journalEmpty" hidden style="margin-top:14px"></p>
+        <div class="items" id="journalList" style="margin-top:14px"></div>
+    </div>
+
+    <!-- ===================== الأوراد والأذكار ===================== -->
+    <div class="view" id="view-awrad" hidden>
+        <section class="card" aria-label="ورد جديد">
+            <h2 class="section">📿 ورد أو ذكر جديد</h2>
+            <input class="input" id="wirdName" type="text" placeholder="مثال: الاستغفار، أذكار الصباح، سورة الملك" aria-label="اسم الورد أو الذكر">
+            <div class="addrow">
+                <input class="input num" id="wirdTarget" type="number" min="1" inputmode="numeric" placeholder="العدد" aria-label="العدد اليومي (اختياري)">
+                <button type="button" class="btn btn-primary" id="wirdAdd">ضيف الورد</button>
+            </div>
+            <p class="tip-text">لو الورد ليه عدد يومي اكتبه، ولو مرة واحدة بس في اليوم سيب العدد فاضي. العداد بيرجع من الأول كل يوم.</p>
+        </section>
+        <p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
+        <div class="items" id="awradList" style="margin-top:14px"></div>
+    </div>
 
     <section class="card" aria-label="على تليفونك">
-        <h2 class="section">📱 خليها زي أي تطبيق</h2>
+        <h2 class="section">📱 خليه زي أي تطبيق</h2>
         <p class="tip-text">من متصفح كروم على تليفونك: اضغط النقط التلاتة ⋮ واختار "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق". هتلاقي أيقونته على شاشتك وتفتحه بضغطة واحدة.</p>
     </section>
 
-    <p class="foot">مهامك وملاحظاتك متخزنة على الجهاز ده بس، ومفيش حاجة بتتبعت لأي حد. لو مسحت بيانات المتصفح، المهام هتتمسح معاها.</p>
+    <p class="foot">كل حاجة متخزنة على الجهاز ده بس، ومفيش حاجة بتتبعت لأي حد. لو مسحت بيانات المتصفح، البيانات هتتمسح معاها.</p>
 </div>
+
+<nav class="navbar" aria-label="الأقسام">
+    <button type="button" class="navbtn nav-on" data-view="tasks"><span class="ic">✅</span><span>المهام</span></button>
+    <button type="button" class="navbtn" data-view="habits"><span class="ic">🌱</span><span>العادات</span></button>
+    <button type="button" class="navbtn" data-view="journal"><span class="ic">📔</span><span>اليوميات</span></button>
+    <button type="button" class="navbtn" data-view="awrad"><span class="ic">📿</span><span>الأذكار</span></button>
+</nav>
 
 <script>
 (function () {
     'use strict';
-    var KEY = 'tasks.v1';
-    var tasks = [];
-    try { tasks = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { tasks = []; }
 
-    // Demo content for design checks only, when the URL ends with #demo
-    if (location.hash === '#demo' && tasks.length === 0) {
-        tasks = [
-            { id: 'd1', name: 'ادفع فاتورة الكهربا', due: '2026-12-01', done: false, createdAt: Date.now() - 86400000, notes: [{ text: 'اتصلت بخدمة العملاء، قالوا ادفع من فوري', at: Date.now() - 3600000 }] },
-            { id: 'd2', name: 'اشتري شنطة مدرسية', due: '', done: true, createdAt: Date.now() - 172800000, notes: [] }
-        ];
-    }
-
-    var tab = 'open';
-    var notesOpenFor = null;
-    var confirmDelete = null;
-
+    // ---------- أدوات مشتركة ----------
     var el = function (id) { return document.getElementById(id); };
-    var nameInput = el('name');
-    var dueInput = el('due');
-
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(tasks)); } catch (e) {} }
-
+    function load(key, fallback) {
+        try { return JSON.parse(localStorage.getItem(key) || 'null') || fallback; } catch (e) { return fallback; }
+    }
+    function persist(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {} }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function keyOf(d) {
+        var m = String(d.getMonth() + 1).padStart(2, '0');
+        var day = String(d.getDate()).padStart(2, '0');
+        return d.getFullYear() + '-' + m + '-' + day;
+    }
+    function todayKey() { return keyOf(new Date()); }
     function fmtDay(dateKey) {
         var p = dateKey.split('-').map(Number);
         return new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date(p[0], p[1] - 1, p[2]));
     }
     function fmtNoteTime(ts) {
         return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(ts));
-    }
-    function todayKey() {
-        var d = new Date();
-        var m = String(d.getMonth() + 1).padStart(2, '0');
-        var day = String(d.getDate()).padStart(2, '0');
-        return d.getFullYear() + '-' + m + '-' + day;
     }
     function openCountWord(n) {
         if (n === 0) return 'مفيش مهام شغالة';
@@ -216,9 +299,65 @@ body {
         if (n <= 10) return n + ' مهام شغالة';
         return n + ' مهمة شغالة';
     }
-    function esc(s) {
-        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+    // ---------- صوت قصير لطيف عند الإنجاز ----------
+    var audioCtx = null;
+    function ding() {
+        try {
+            var AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return;
+            if (!audioCtx) audioCtx = new AC();
+            if (audioCtx.state === 'suspended') audioCtx.resume();
+            var t = audioCtx.currentTime;
+            [[880, 0, 0.12], [1174.66, 0.1, 0.22]].forEach(function (n) {
+                var o = audioCtx.createOscillator();
+                var g = audioCtx.createGain();
+                o.type = 'sine';
+                o.frequency.value = n[0];
+                g.gain.setValueAtTime(0.0001, t + n[1]);
+                g.gain.exponentialRampToValueAtTime(0.1, t + n[1] + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + n[2]);
+                o.connect(g); g.connect(audioCtx.destination);
+                o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.05);
+            });
+        } catch (e) {}
     }
+
+    // ---------- التنقل بين الأقسام ----------
+    var currentView = 'tasks';
+    var viewTitles = {
+        tasks: 'مفيش مهام شغالة',
+        habits: 'العادات',
+        journal: 'اليوميات',
+        awrad: 'الأوراد والأذكار'
+    };
+    function switchView(v) {
+        currentView = v;
+        ['tasks', 'habits', 'journal', 'awrad'].forEach(function (name) {
+            el('view-' + name).hidden = name !== v;
+        });
+        document.querySelectorAll('.navbtn').forEach(function (b) {
+            b.classList.toggle('nav-on', b.getAttribute('data-view') === v);
+        });
+        window.scrollTo(0, 0);
+        renderAll();
+    }
+    document.querySelectorAll('.navbtn').forEach(function (b) {
+        b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
+    });
+
+    // ===================== المهام =====================
+    var KEY = 'tasks.v1';
+    var tasks = load(KEY, []);
+
+    var tab = 'open';
+    var notesOpenFor = null;
+    var confirmDelete = null;
+
+    var nameInput = el('name');
+    var dueInput = el('due');
+
+    function saveTasks() { persist(KEY, tasks); }
 
     function openTasks() {
         return tasks.filter(function (t) { return !t.done; }).sort(function (a, b) {
@@ -229,7 +368,7 @@ body {
         return tasks.filter(function (t) { return t.done; }).sort(function (a, b) { return b.createdAt - a.createdAt; });
     }
 
-    function render() {
+    function renderTasks() {
         var open = openTasks();
         var done = doneTasks();
         var shown = tab === 'open' ? open : done;
@@ -286,14 +425,14 @@ body {
         tasks.unshift({ id: 't-' + Date.now(), name: trimmed, due: dueInput.value, done: false, createdAt: Date.now(), notes: [] });
         nameInput.value = '';
         dueInput.value = '';
-        save();
-        render();
+        saveTasks();
+        renderTasks();
     }
 
     el('addBtn').addEventListener('click', addTask);
     nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') addTask(); });
-    el('tabOpen').addEventListener('click', function () { tab = 'open'; render(); });
-    el('tabDone').addEventListener('click', function () { tab = 'done'; render(); });
+    el('tabOpen').addEventListener('click', function () { tab = 'open'; renderTasks(); });
+    el('tabDone').addEventListener('click', function () { tab = 'done'; renderTasks(); });
 
     el('list').addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-act]');
@@ -304,20 +443,21 @@ body {
         if (!task) return;
         if (act === 'toggle') {
             task.done = !task.done;
-            save(); render();
+            if (task.done) ding();
+            saveTasks(); renderTasks();
         } else if (act === 'notes') {
             notesOpenFor = notesOpenFor === id ? null : id;
-            render();
+            renderTasks();
             var ni = el('noteInput');
             if (ni) {
                 ni.focus();
                 ni.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') addNote(id); });
             }
         } else if (act === 'del') {
-            if (confirmDelete !== id) { confirmDelete = id; render(); return; }
+            if (confirmDelete !== id) { confirmDelete = id; renderTasks(); return; }
             tasks = tasks.filter(function (t) { return t.id !== id; });
             confirmDelete = null;
-            save(); render();
+            saveTasks(); renderTasks();
         } else if (act === 'addnote') {
             addNote(id);
         }
@@ -331,17 +471,254 @@ body {
         var task = tasks.filter(function (t) { return t.id === id; })[0];
         if (!task) return;
         task.notes.unshift({ text: trimmed, at: Date.now() });
-        save();
-        render();
+        saveTasks();
         notesOpenFor = id;
-        render();
+        renderTasks();
+    }
+
+    // ===================== العادات =====================
+    var HKEY = 'habits.v1';
+    var habits = load(HKEY, []);
+    var confirmDelHabit = null;
+    function saveHabits() { persist(HKEY, habits); }
+
+    function streakOf(habit) {
+        var s = 0;
+        var d = new Date();
+        if (!habit.checks[todayKey()]) d.setDate(d.getDate() - 1);
+        while (habit.checks[keyOf(d)]) { s++; d.setDate(d.getDate() - 1); }
+        return s;
+    }
+    function streakWord(n) {
+        if (n === 0) return 'السلسلة: لسه صفر';
+        if (n === 1) return '🔥 يوم واحد ورا بعض';
+        if (n === 2) return '🔥 يومين ورا بعض';
+        if (n <= 10) return '🔥 ' + n + ' أيام ورا بعض';
+        return '🔥 ' + n + ' يوم ورا بعض';
+    }
+
+    function renderHabits() {
+        var today = todayKey();
+        var empty = el('habitsEmpty');
+        if (habits.length === 0) {
+            empty.hidden = false;
+            empty.textContent = '🌱 مفيش عادات لسه. ضيف أول عادة من فوق.';
+        } else {
+            empty.hidden = true;
+        }
+        el('habitsList').innerHTML = habits.map(function (h) {
+            var doneToday = !!h.checks[today];
+            var streak = streakOf(h);
+            var html = '<article class="task">';
+            html += '<div class="taskhead"><span class="taskname">' + esc(h.name) + '</span>';
+            html += '<span class="streak' + (streak > 0 ? ' streak-hot' : '') + '">' + streakWord(streak) + '</span></div>';
+            html += '<div class="actions">';
+            html += '<button type="button" class="btn ' + (doneToday ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="check" data-id="' + h.id + '">' + (doneToday ? '✅ تمت النهاردة' : 'اعملتها النهاردة') + '</button>';
+            html += '<button type="button" class="btn ' + (confirmDelHabit === h.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + h.id + '">' + (confirmDelHabit === h.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            html += '</div></article>';
+            return html;
+        }).join('');
+    }
+
+    el('habitAdd').addEventListener('click', function () {
+        var trimmed = el('habitName').value.trim();
+        if (!trimmed) return;
+        habits.unshift({ id: 'h-' + Date.now(), name: trimmed, checks: {} });
+        el('habitName').value = '';
+        saveHabits();
+        renderHabits();
+    });
+    el('habitName').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('habitAdd').click(); });
+
+    el('habitsList').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var h = habits.filter(function (x) { return x.id === id; })[0];
+        if (!h) return;
+        if (act === 'check') {
+            var today = todayKey();
+            if (h.checks[today]) { delete h.checks[today]; } else { h.checks[today] = true; ding(); }
+            saveHabits(); renderHabits();
+        } else if (act === 'del') {
+            if (confirmDelHabit !== id) { confirmDelHabit = id; renderHabits(); return; }
+            habits = habits.filter(function (x) { return x.id !== id; });
+            confirmDelHabit = null;
+            saveHabits(); renderHabits();
+        }
+    });
+
+    // ===================== اليوميات =====================
+    var JKEY = 'journal.v1';
+    var journal = load(JKEY, []);
+    var confirmDelEntry = null;
+    function saveJournal() { persist(JKEY, journal); }
+
+    function renderJournal() {
+        var today = todayKey();
+        el('journalTodayTitle').textContent = '📔 يومية ' + fmtDay(today);
+        var todayEntry = journal.filter(function (j) { return j.date === today; })[0];
+        var ta = el('journalText');
+        if (document.activeElement !== ta) ta.value = todayEntry ? todayEntry.text : '';
+
+        var past = journal.filter(function (j) { return j.date !== today; }).sort(function (a, b) { return b.at - a.at; });
+        var empty = el('journalEmpty');
+        if (past.length === 0) {
+            empty.hidden = false;
+            empty.textContent = 'مفيش يوميات قديمة. أول ما تكتب يومياتك هنا هتتجمع.';
+        } else {
+            empty.hidden = true;
+        }
+        el('journalList').innerHTML = past.map(function (j) {
+            var html = '<article class="task">';
+            html += '<div class="taskhead"><span class="due">🗓 ' + fmtDay(j.date) + '</span></div>';
+            html += '<span class="notetext">' + esc(j.text).replace(/\n/g, '<br>') + '</span>';
+            html += '<div class="actions">';
+            html += '<button type="button" class="btn ' + (confirmDelEntry === j.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + j.id + '">' + (confirmDelEntry === j.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            html += '</div></article>';
+            return html;
+        }).join('');
+    }
+
+    el('journalSave').addEventListener('click', function () {
+        var text = el('journalText').value.trim();
+        var today = todayKey();
+        var existing = journal.filter(function (j) { return j.date === today; })[0];
+        if (existing) {
+            if (!text) { journal = journal.filter(function (j) { return j.id !== existing.id; }); }
+            else { existing.text = text; existing.at = Date.now(); }
+        } else if (text) {
+            journal.unshift({ id: 'j-' + Date.now(), date: today, text: text, at: Date.now() });
+        }
+        saveJournal();
+        renderJournal();
+        el('journalSave').textContent = '✅ اتحفظت';
+        setTimeout(function () { el('journalSave').textContent = 'احفظ اليومية'; }, 1500);
+    });
+
+    el('journalList').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        if (btn.getAttribute('data-act') === 'del') {
+            if (confirmDelEntry !== id) { confirmDelEntry = id; renderJournal(); return; }
+            journal = journal.filter(function (j) { return j.id !== id; });
+            confirmDelEntry = null;
+            saveJournal(); renderJournal();
+        }
+    });
+
+    // ===================== الأوراد والأذكار =====================
+    var WKEY = 'awrad.v1';
+    var awrad = load(WKEY, []);
+    var confirmDelWird = null;
+    function saveAwrad() { persist(WKEY, awrad); }
+
+    function renderAwrad() {
+        var today = todayKey();
+        var empty = el('awradEmpty');
+        if (awrad.length === 0) {
+            empty.hidden = false;
+            empty.textContent = '📿 مفيش أوراد لسه. ضيف أول ورد أو ذكر من فوق.';
+        } else {
+            empty.hidden = true;
+        }
+        el('awradList').innerHTML = awrad.map(function (w) {
+            var target = w.target || 1;
+            var count = w.counts[today] || 0;
+            var done = count >= target;
+            var html = '<article class="task">';
+            html += '<div class="taskhead"><span class="taskname">' + esc(w.name) + '</span>';
+            if (target > 1) {
+                html += '<span class="progress">' + (done ? '✅ ' : '') + 'النهاردة: ' + count + ' من ' + target + '</span>';
+            }
+            html += '</div><div class="actions">';
+            if (target > 1) {
+                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ خلص النهاردة' : '➕ سجّلت (' + (count + 1) + ')') + '</button>';
+                if (count > 0) {
+                    html += '<button type="button" class="btn btn-soft" data-act="untick" data-id="' + w.id + '">➖ تراجع</button>';
+                }
+            } else {
+                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ تم النهاردة' : 'قريته النهاردة') + '</button>';
+            }
+            html += '<button type="button" class="btn ' + (confirmDelWird === w.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + w.id + '">' + (confirmDelWird === w.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
+            html += '</div></article>';
+            return html;
+        }).join('');
+    }
+
+    el('wirdAdd').addEventListener('click', function () {
+        var trimmed = el('wirdName').value.trim();
+        if (!trimmed) return;
+        var t = parseInt(el('wirdTarget').value, 10);
+        awrad.unshift({ id: 'w-' + Date.now(), name: trimmed, target: (t > 0 ? t : 1), counts: {} });
+        el('wirdName').value = '';
+        el('wirdTarget').value = '';
+        saveAwrad();
+        renderAwrad();
+    });
+    el('wirdName').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('wirdAdd').click(); });
+
+    el('awradList').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-act]');
+        if (!btn) return;
+        var id = btn.getAttribute('data-id');
+        var act = btn.getAttribute('data-act');
+        var w = awrad.filter(function (x) { return x.id === id; })[0];
+        if (!w) return;
+        var today = todayKey();
+        if (act === 'tick') {
+            var target = w.target || 1;
+            if (target > 1) {
+                w.counts[today] = (w.counts[today] || 0) + 1;
+                if (w.counts[today] >= target) ding();
+            } else {
+                if (w.counts[today]) { delete w.counts[today]; } else { w.counts[today] = 1; ding(); }
+            }
+            saveAwrad(); renderAwrad();
+        } else if (act === 'untick') {
+            w.counts[today] = Math.max(0, (w.counts[today] || 0) - 1);
+            if (!w.counts[today]) delete w.counts[today];
+            saveAwrad(); renderAwrad();
+        } else if (act === 'del') {
+            if (confirmDelWird !== id) { confirmDelWird = id; renderAwrad(); return; }
+            awrad = awrad.filter(function (x) { return x.id !== id; });
+            confirmDelWird = null;
+            saveAwrad(); renderAwrad();
+        }
+    });
+
+    // ---------- عرض تجريبي للتصميم فقط عند #demo ----------
+    if (location.hash.indexOf('#demo') === 0 && tasks.length === 0) {
+        tasks = [
+            { id: 'd1', name: 'ادفع فاتورة الكهربا', due: '2026-12-01', done: false, createdAt: Date.now() - 86400000, notes: [{ text: 'اتصلت بخدمة العملاء، قالوا ادفع من فوري', at: Date.now() - 3600000 }] },
+            { id: 'd2', name: 'اشتري شنطة مدرسية', due: '', done: true, createdAt: Date.now() - 172800000, notes: [] }
+        ];
+        var y = new Date(); y.setDate(y.getDate() - 1);
+        var y2 = new Date(); y2.setDate(y2.getDate() - 2);
+        var checks = {}; checks[todayKey()] = true; checks[keyOf(y)] = true; checks[keyOf(y2)] = true;
+        habits = [{ id: 'h1', name: 'مشي نص ساعة', checks: checks }, { id: 'h2', name: 'قراية ١٠ صفحات', checks: {} }];
+        journal = [{ id: 'j1', date: keyOf(y), text: 'اليوم كان طويل بس خلصت شغل كتير. الحمد لله.', at: Date.now() - 86400000 }];
+        var counts = {}; counts[todayKey()] = 33;
+        awrad = [{ id: 'w1', name: 'الاستغفار', target: 100, counts: counts }, { id: 'w2', name: 'أذكار الصباح', target: 1, counts: {} }];
+    }
+
+    var demoView = location.hash.match(/^#demo-(habits|journal|awrad)$/);
+
+    function renderAll() {
+        renderTasks();
+        renderHabits();
+        renderJournal();
+        renderAwrad();
     }
 
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(function () {});
     }
 
-    render();
+    renderAll();
+    if (demoView) switchView(demoView[1]);
 })();
 </script>
 </body>
