@@ -1,4 +1,4 @@
-var CACHE = 'mohamed-tasks-v5';
+var CACHE = 'mohamed-tasks-v6';
 var ASSETS = [
   './',
   './index.html',
