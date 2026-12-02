@@ -1,4 +1,5 @@
-var CACHE = 'mohamed-tasks-v7';
+var CACHE = 'mohamed-tasks-v8';
+var MUSHAF = 'mushaf-pages-v1';
 var ASSETS = [
   './',
   './index.html',
@@ -16,7 +17,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key !== CACHE) return caches.delete(key);
+        if (key !== CACHE && key !== MUSHAF) return caches.delete(key);
       }));
     }).then(function () { return self.clients.claim(); })
   );
@@ -24,6 +25,22 @@ self.addEventListener('activate', function (event) {
 
 self.addEventListener('fetch', function (event) {
   if (event.request.method !== 'GET') return;
+
+  // صفحات المصحف (صور من CDN): الكاش أولاً عشان تشتغل أوفلاين بعد أول قراءة أو بعد التحميل الكامل
+  if (event.request.url.indexOf('https://cdn.jsdelivr.net/gh/tarekeldeeb/madina_images') === 0) {
+    event.respondWith(
+      caches.open(MUSHAF).then(function (cache) {
+        return cache.match(event.request).then(function (cached) {
+          if (cached) return cached;
+          return fetch(event.request).then(function (response) {
+            if (response && response.ok) cache.put(event.request, response.clone());
+            return response;
+          });
+        });
+      })
+    );
+    return;
+  }
 
   // الصفحات: الشبكة أولاً عشان التحديثات توصل فوراً، والكاش احتياطي أوفلاين
   if (event.request.mode === 'navigate') {
