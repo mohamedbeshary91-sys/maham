@@ -72,6 +72,25 @@ body {
 textarea.input { min-height: 140px; resize: vertical; }
 .input:focus { outline: 2.5px solid #6b7a3a; outline-offset: -1px; }
 .input::placeholder { color: #a9a48e; }
+
+input[type="date"] { direction: ltr; text-align: right; }
+.subtabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
+.subtabs .tab { flex: 0 0 auto; padding: 10px 16px; min-height: 46px; font-size: 16px; }
+.dhikrtext { margin: 0; font-size: 18px; line-height: 2.1; white-space: pre-line; overflow-wrap: anywhere; color: #2c2a18; }
+.dhikrmeta { font-size: 14px; color: #7a7560; font-weight: 700; }
+.tasbih-btn {
+    font: inherit;
+    width: 100%;
+    min-height: 150px;
+    font-size: 64px;
+    font-weight: 700;
+    border: none;
+    border-radius: 24px;
+    background: #4b5527;
+    color: #fdfbf3;
+    cursor: pointer;
+}
+.tasbih-btn.tasbih-done { background: #2f7a3d; }
 .date { max-width: 190px; }
 .num { max-width: 150px; }
 .addrow { display: flex; gap: 10px; align-items: stretch; }
@@ -238,6 +257,58 @@ textarea.input { min-height: 140px; resize: vertical; }
 
     <!-- ===================== الأوراد والأذكار ===================== -->
     <div class="view" id="view-awrad" hidden>
+        <nav class="subtabs" id="awradTabs" aria-label="أقسام الأذكار" style="margin-bottom:16px">
+            <button type="button" class="tab tab-on" data-sub="tasbih">📿 السبحة</button>
+            <button type="button" class="tab" data-sub="sabah">🌅 أذكار الصباح</button>
+            <button type="button" class="tab" data-sub="masaa">🌇 أذكار المساء</button>
+            <button type="button" class="tab" data-sub="sleep">🌙 قبل النوم</button>
+            <button type="button" class="tab" data-sub="mine">🗒 أورادي</button>
+        </nav>
+
+        <div class="awradsub" id="awradSub-tasbih">
+            <section class="card" aria-label="السبحة">
+                <h2 class="section">📿 السبحة</h2>
+                <button type="button" class="tasbih-btn" id="tasbihTap" aria-label="اضغط للتسبيح">0</button>
+                <p class="progress" id="tasbihProg" style="text-align:center"></p>
+                <div class="addrow">
+                    <input class="input num" id="tasbihTarget" type="number" min="1" inputmode="numeric" aria-label="عدد الهدف">
+                    <button type="button" class="btn btn-soft" id="tasbihSet">حدد الهدف</button>
+                </div>
+                <div class="actions">
+                    <button type="button" class="btn btn-soft" data-tpreset="33">٣٣</button>
+                    <button type="button" class="btn btn-soft" data-tpreset="100">١٠٠</button>
+                    <button type="button" class="btn btn-soft" data-tpreset="1000">١٠٠٠</button>
+                    <button type="button" class="btn btn-danger" id="tasbihReset">🔄 تصفير</button>
+                </div>
+                <p class="tip-text">اضغط على الرقم الكبير مع كل تسبيحة أو ذكر. العداد بيفضل محفوظ لحد ما تصفّره بنفسك من زرار "تصفير".</p>
+            </section>
+        </div>
+
+        <div class="awradsub" id="awradSub-sabah" hidden>
+            <section class="card" aria-label="أذكار الصباح">
+                <h2 class="section">🌅 أذكار الصباح</h2>
+                <p class="progress" id="dhikrProg-sabah"></p>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-sabah" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-masaa" hidden>
+            <section class="card" aria-label="أذكار المساء">
+                <h2 class="section">🌇 أذكار المساء</h2>
+                <p class="progress" id="dhikrProg-masaa"></p>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-masaa" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-sleep" hidden>
+            <section class="card" aria-label="أذكار ما قبل النوم">
+                <h2 class="section">🌙 أذكار ما قبل النوم</h2>
+                <p class="progress" id="dhikrProg-sleep"></p>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-sleep" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-mine" hidden>
         <section class="card" aria-label="ورد جديد">
             <h2 class="section">📿 ورد أو ذكر جديد</h2>
             <input class="input" id="wirdName" type="text" placeholder="مثال: الاستغفار، أذكار الصباح، سورة الملك" aria-label="اسم الورد أو الذكر">
@@ -247,8 +318,11 @@ textarea.input { min-height: 140px; resize: vertical; }
             </div>
             <p class="tip-text">لو الورد ليه عدد يومي اكتبه، ولو مرة واحدة بس في اليوم سيب العدد فاضي. العداد بيرجع من الأول كل يوم.</p>
         </section>
-        <p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
-        <div class="items" id="awradList" style="margin-top:14px"></div>
+            <p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
+            <div class="items" id="awradList" style="margin-top:14px"></div>
+    </div>
+
+        </div>
     </div>
 
     <section class="card" aria-label="على تليفونك">
@@ -513,7 +587,7 @@ textarea.input { min-height: 140px; resize: vertical; }
             html += '<div class="taskhead"><span class="taskname">' + esc(h.name) + '</span>';
             html += '<span class="streak' + (streak > 0 ? ' streak-hot' : '') + '">' + streakWord(streak) + '</span></div>';
             html += '<div class="actions">';
-            html += '<button type="button" class="btn ' + (doneToday ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="check" data-id="' + h.id + '">' + (doneToday ? '✅ تمت النهاردة' : 'اعملتها النهاردة') + '</button>';
+            html += '<button type="button" class="btn ' + (doneToday ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="check" data-id="' + h.id + '">' + (doneToday ? '✅ تمت النهاردة' : 'عملتها النهاردة') + '</button>';
             html += '<button type="button" class="btn ' + (confirmDelHabit === h.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + h.id + '">' + (confirmDelHabit === h.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
             html += '</div></article>';
             return html;
@@ -689,6 +763,291 @@ textarea.input { min-height: 140px; resize: vertical; }
         }
     });
 
+
+    // ===================== السبحة والأذكار الجاهزة =====================
+    var DHIKR_GROUPS = [
+        {
+                "id": "sabah",
+                "title": "أذكار الصباح",
+                "items": [
+                        {
+                                "label": "آية الكرسي",
+                                "t": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "سورة الإخلاص والمعوذتين",
+                                "t": "بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَ النَّاسِ﴾",
+                                "n": 3
+                        },
+                        {
+                                "label": "أصبحنا وأصبح الملك لله",
+                                "t": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيرَ مَا بَعْدَهُ ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم بك أصبحنا وبك أمسينا",
+                                "t": "اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ النُّشُورُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "سيد الاستغفار",
+                                "t": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم إني أصبحت أشهدك",
+                                "t": "اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
+                                "n": 4
+                        },
+                        {
+                                "label": "اللهم ما أصبح بي من نعمة",
+                                "t": "اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم عافني في بدني",
+                                "t": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+                                "n": 3
+                        },
+                        {
+                                "label": "بسم الله الذي لا يضر",
+                                "t": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+                                "n": 3
+                        },
+                        {
+                                "label": "رضيت بالله ربا",
+                                "t": "رَضِيتُ بِاللَّهِ رَبَّاً، وَبِالْإِسْلاَمِ دِيناً، وَبِمُحَمَّدٍ صلى الله عليه وسلم نَبِيّاً",
+                                "n": 3
+                        }
+                ]
+        },
+        {
+                "id": "masaa",
+                "title": "أذكار المساء",
+                "items": [
+                        {
+                                "label": "آية الكرسي",
+                                "t": "أَعُوذُ بِاللَّهِ مِنَ الشَّيطَانِ الرَّجِيمِ ﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "سورة الإخلاص والمعوذتين",
+                                "t": "بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَ النَّاسِ﴾",
+                                "n": 3
+                        },
+                        {
+                                "label": "أمسينا وأمسى الملك لله",
+                                "t": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم بك أمسينا وبك أصبحنا",
+                                "t": "اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا ، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ وَإِلَيْكَ الْمَصِيرُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "سيد الاستغفار",
+                                "t": "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلاَّ أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي فَإِنَّهُ لاَ يَغْفِرُ الذُّنوبَ إِلاَّ أَنْتَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم إني أمسيت أشهدك",
+                                "t": "اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلاَئِكَتِكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلاَّ أَنْتَ وَحْدَكَ لاَ شَرِيكَ لَكَ، وَأَنَّ مُحَمَّداً عَبْدُكَ وَرَسُولُكَ",
+                                "n": 4
+                        },
+                        {
+                                "label": "اللهم ما أمسى بي من نعمة",
+                                "t": "اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لاَ شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم عافني في بدني",
+                                "t": "اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لاَ إِلَهَ إِلاَّ أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ، وَالفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لاَ إِلَهَ إِلاَّ أَنْتَ",
+                                "n": 3
+                        },
+                        {
+                                "label": "أعوذ بكلمات الله التامات",
+                                "t": "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ",
+                                "n": 3
+                        },
+                        {
+                                "label": "بسم الله الذي لا يضر",
+                                "t": "بِسْمِ اللَّهِ الَّذِي لاَ يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلاَ فِي السّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+                                "n": 3
+                        }
+                ]
+        },
+        {
+                "id": "sleep",
+                "title": "أذكار ما قبل النوم",
+                "items": [
+                        {
+                                "label": "الإخلاص والمعوذتين ثم يمسح جسده",
+                                "t": "يَجْمَعُ كَفَّيْهِ ثُمَّ يَنْفُثُ فِيهِمَا فَيَقْرَأُ فِيهِمَا:بسم الله الرحمن الرحيم ﴿قُلْ هُوَ اللَّهُ أَحَدٌ\nاللَّهُ الصَّمَدُ\nلَمْ يَلِدْ وَلَمْ يُولَدْ\nوَلَمْ يَكُن لَّهُ كُفُواً أَحَدٌ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ\nمِن شَرِّ مَا خَلَقَ\nوَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ\nوَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ\nوَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ﴾. بسم الله الرحمن الرحيم ﴿قُلْ أَعُوذُ بِرَبِّ النَّاسِ\nمَلِكِ النَّاسِ\nإِلَهِ النَّاسِ\nمِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ\nالَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ\nمِنَ الْجِنَّةِ وَ النَّاسِ﴾ ثُمَّ يَمْسَحُ بِهِمَا مَا اسْتَطَاعَ مِنْ جَسَدِهِ يَبْدَأُ بِهِمَا عَلَى رَأْسِهِ وَوَجْهِهِ وَمَا أَقبَلَ مِنْ جَسَدِهِ",
+                                "n": 3
+                        },
+                        {
+                                "label": "آية الكرسي",
+                                "t": "﴿اللَّهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "خواتيم سورة البقرة",
+                                "t": "﴿آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ كُلٌّ آمَنَ بِاللَّهِ وَمَلآئِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لاَ نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ وَقَالُواْ سَمِعْنَا وَأَطَعْنَا غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ\nلاَ يُكَلِّفُ اللَّهُ نَفْساً إِلاَّ وُسْعَهَا لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ رَبَّنَا لاَ تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا رَبَّنَا وَلاَ تَحْمِلْ عَلَيْنَا إِصْراً كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا رَبَّنَا وَلاَ تُحَمِّلْنَا مَا لاَ طَاقَةَ لَنَا بِهِ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَآ أَنتَ مَوْلاَنَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ﴾",
+                                "n": 1
+                        },
+                        {
+                                "label": "باسمك ربي وضعت جنبي",
+                                "t": "بِاسْمِكَ رَبِّي وَضَعْتُ جَنْبِي، وَبِكَ أَرْفَعُهُ، فَإِن أَمْسَكْتَ نَفْسِي فارْحَمْهَا، وَإِنْ أَرْسَلْتَهَا فَاحْفَظْهَا، بِمَا تَحْفَظُ بِهِ عِبَادَكَ الصَّالِحِينَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم قني عذابك",
+                                "t": "اللَّهُمَّ قِنِي عَذَابَكَ يَوْمَ تَبْعَثُ عِبَادَكَ",
+                                "n": 1
+                        },
+                        {
+                                "label": "باسمك اللهم أموت وأحيا",
+                                "t": "بِاسْمِكَ اللَّهُمَّ أَمُوتُ وَأَحْيَا",
+                                "n": 1
+                        },
+                        {
+                                "label": "تسبيحات النوم",
+                                "t": "سُبْحَانَ اللَّهِ (ثلاثاً وثلاثين) وَالْحَمْدُ لِلَّهِ (ثلاثاً وثلاثين) وَاللَّهُ أَكْبَرُ (أربعاً وثلاثينَ)",
+                                "n": 1
+                        },
+                        {
+                                "label": "اللهم أسلمت نفسي إليك",
+                                "t": "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لاَ مَلْجَأَ وَلاَ مَنْجَا مِنْكَ إِلاَّ إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ",
+                                "n": 1
+                        }
+                ]
+        }
+];
+
+    // ---------- السبحة ----------
+    var TKEY = 'tasbih.v1';
+    var tasbih = load(TKEY, null) || { count: 0, target: 33 };
+    if (typeof tasbih.count !== 'number') tasbih.count = 0;
+    if (typeof tasbih.target !== 'number') tasbih.target = 33;
+
+    function renderTasbih() {
+        var reached = tasbih.target > 0 && tasbih.count >= tasbih.target;
+        el('tasbihTap').textContent = tasbih.count;
+        el('tasbihTap').className = reached ? 'tasbih-btn tasbih-done' : 'tasbih-btn';
+        if (tasbih.target > 0) {
+            el('tasbihProg').textContent = reached ? '✅ وصلت للهدف (' + tasbih.target + '). تصفّر وابدا من جديد.' : 'الهدف: ' + tasbih.target + ' — فاضل ' + (tasbih.target - tasbih.count);
+        } else {
+            el('tasbihProg').textContent = 'من غير هدف — عدّ براحتك';
+        }
+        var ti = el('tasbihTarget');
+        if (document.activeElement !== ti) ti.value = tasbih.target > 0 ? tasbih.target : '';
+    }
+
+    el('tasbihTap').addEventListener('click', function () {
+        tasbih.count++;
+        if (tasbih.target > 0 && tasbih.count === tasbih.target) ding();
+        persist(TKEY, tasbih);
+        renderTasbih();
+    });
+    el('tasbihSet').addEventListener('click', function () {
+        var t = parseInt(el('tasbihTarget').value, 10);
+        if (t > 0) { tasbih.target = t; persist(TKEY, tasbih); renderTasbih(); }
+    });
+    document.querySelectorAll('[data-tpreset]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            tasbih.target = parseInt(b.getAttribute('data-tpreset'), 10);
+            persist(TKEY, tasbih);
+            renderTasbih();
+        });
+    });
+    el('tasbihReset').addEventListener('click', function () {
+        tasbih.count = 0;
+        persist(TKEY, tasbih);
+        renderTasbih();
+    });
+
+    // ---------- مجموعات الأذكار الجاهزة ----------
+    var DGKEY = 'dhikrgroups.v1';
+    var dhikrState = load(DGKEY, null);
+    function ensureDhikrToday() {
+        var tk = todayKey();
+        if (!dhikrState || dhikrState.date !== tk || !dhikrState.counts) {
+            dhikrState = { date: tk, counts: {} };
+            persist(DGKEY, dhikrState);
+        }
+    }
+
+    function renderGroup(g) {
+        ensureDhikrToday();
+        var doneCount = 0;
+        el('dhikr-' + g.id).innerHTML = g.items.map(function (it, idx) {
+            var key = g.id + ':' + idx;
+            var n = dhikrState.counts[key] || 0;
+            var done = n >= it.n;
+            if (done) doneCount++;
+            var h = '<article class="task">';
+            h += '<div class="taskhead"><span class="taskname">' + it.label + '</span>';
+            h += '<span class="dhikrmeta">' + (it.n > 1 ? 'التكرار: ' + it.n + (n > 0 ? ' — عملت ' + n + ' من ' + it.n : '') : 'بتتقال مرة واحدة') + '</span></div>';
+            h += '<p class="dhikrtext">' + esc(it.t) + '</p>';
+            h += '<div class="actions">';
+            if (it.n > 1) {
+                h += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + (n + 1) + ')') + '</button>';
+                if (n > 0) h += '<button type="button" class="btn btn-soft" data-gact="untick" data-key="' + key + '">➖ تراجع</button>';
+            } else {
+                h += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ قريته' : 'قريته') + '</button>';
+            }
+            h += '</div></article>';
+            return h;
+        }).join('');
+        el('dhikrProg-' + g.id).textContent = doneCount === g.items.length ? '✅ خلصت كل الأذكار، تقبل الله' : 'خلصت ' + doneCount + ' من ' + g.items.length + ' أذكار النهاردة';
+    }
+
+    function renderDhikrGroups() {
+        DHIKR_GROUPS.forEach(renderGroup);
+    }
+
+    DHIKR_GROUPS.forEach(function (g) {
+        el('dhikr-' + g.id).addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-gact]');
+            if (!btn) return;
+            ensureDhikrToday();
+            var key = btn.getAttribute('data-key');
+            var parts = key.split(':');
+            var grp = DHIKR_GROUPS.filter(function (x) { return x.id === parts[0]; })[0];
+            var item = grp.items[parseInt(parts[1], 10)];
+            var n = dhikrState.counts[key] || 0;
+            if (btn.getAttribute('data-gact') === 'tick') {
+                if (item.n > 1) {
+                    dhikrState.counts[key] = n + 1;
+                    if (n + 1 === item.n) ding();
+                } else {
+                    if (n) { delete dhikrState.counts[key]; } else { dhikrState.counts[key] = 1; ding(); }
+                }
+            } else {
+                n = Math.max(0, n - 1);
+                if (n) dhikrState.counts[key] = n; else delete dhikrState.counts[key];
+            }
+            persist(DGKEY, dhikrState);
+            renderGroup(grp);
+        });
+    });
+
+    // ---------- التنقل الداخلي في قسم الأذكار ----------
+    var SUBS = ['tasbih', 'sabah', 'masaa', 'sleep', 'mine'];
+    el('awradTabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-sub]');
+        if (!btn) return;
+        var sub = btn.getAttribute('data-sub');
+        SUBS.forEach(function (s) {
+            el('awradSub-' + s).hidden = s !== sub;
+        });
+        el('awradTabs').querySelectorAll('.tab').forEach(function (t) {
+            t.classList.toggle('tab-on', t.getAttribute('data-sub') === sub);
+        });
+    });
+
     // ---------- عرض تجريبي للتصميم فقط عند #demo ----------
     if (location.hash.indexOf('#demo') === 0 && tasks.length === 0) {
         tasks = [
@@ -711,6 +1070,8 @@ textarea.input { min-height: 140px; resize: vertical; }
         renderHabits();
         renderJournal();
         renderAwrad();
+        renderTasbih();
+        renderDhikrGroups();
     }
 
     if ('serviceWorker' in navigator) {
