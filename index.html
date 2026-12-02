@@ -76,7 +76,29 @@ textarea.input { min-height: 140px; resize: vertical; }
 input[type="date"] { direction: ltr; text-align: right; }
 .subtabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; -webkit-overflow-scrolling: touch; }
 .subtabs .tab { flex: 0 0 auto; padding: 10px 16px; min-height: 46px; font-size: 16px; }
-.dhikrtext { margin: 0; font-size: 18px; line-height: 2.1; white-space: pre-line; overflow-wrap: anywhere; color: #2c2a18; }
+.dhikrtext {
+    margin: 0;
+    font-family: 'Amiri', 'Noto Naskh Arabic', 'Traditional Arabic', 'Simplified Arabic', serif;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 2.15;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+    color: #2c2a18;
+}
+.dhikrlabel { margin: 0; font-size: 15px; color: #8b866d; font-weight: 700; }
+.dhikrnum {
+    display: inline-block;
+    background: #eeead8;
+    color: #4b5527;
+    font-weight: 700;
+    font-size: 14px;
+    border-radius: 999px;
+    padding: 3px 12px;
+}
+.dhikrbtn { width: 100%; min-height: 58px; font-size: 18px; }
+.gbar { height: 8px; background: #eeead8; border-radius: 999px; overflow: hidden; }
+.gbar > span { display: block; height: 100%; width: 0; background: #4b5527; border-radius: 999px; transition: width 0.3s; }
 .dhikrmeta { font-size: 14px; color: #7a7560; font-weight: 700; }
 .tasbih-btn {
     font: inherit;
@@ -325,6 +347,7 @@ input[type="date"] { direction: ltr; text-align: right; }
             <section class="card" aria-label="أذكار الصباح">
                 <h2 class="section">🌅 أذكار الصباح</h2>
                 <p class="progress" id="dhikrProg-sabah"></p>
+                <div class="gbar"><span id="gbar-sabah"></span></div>
                 <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
             </section>
             <div class="items" id="dhikr-sabah" style="margin-top:14px"></div>
@@ -333,6 +356,7 @@ input[type="date"] { direction: ltr; text-align: right; }
             <section class="card" aria-label="أذكار المساء">
                 <h2 class="section">🌇 أذكار المساء</h2>
                 <p class="progress" id="dhikrProg-masaa"></p>
+                <div class="gbar"><span id="gbar-masaa"></span></div>
                 <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
             </section>
             <div class="items" id="dhikr-masaa" style="margin-top:14px"></div>
@@ -341,6 +365,7 @@ input[type="date"] { direction: ltr; text-align: right; }
             <section class="card" aria-label="أذكار ما قبل النوم">
                 <h2 class="section">🌙 أذكار ما قبل النوم</h2>
                 <p class="progress" id="dhikrProg-sleep"></p>
+                <div class="gbar"><span id="gbar-sleep"></span></div>
                 <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
             </section>
             <div class="items" id="dhikr-sleep" style="margin-top:14px"></div>
@@ -1136,20 +1161,21 @@ input[type="date"] { direction: ltr; text-align: right; }
             var done = n >= it.n;
             if (done) doneCount++;
             var h = '<article class="task">';
-            h += '<div class="taskhead"><span class="taskname">' + it.label + '</span>';
+            h += '<div class="taskhead"><span class="dhikrnum">الذكر ' + (idx + 1) + ' من ' + g.items.length + '</span>';
             h += '<span class="dhikrmeta">' + (it.n > 1 ? 'التكرار: ' + it.n + (n > 0 ? ' — عملت ' + n + ' من ' + it.n : '') : 'بتتقال مرة واحدة') + '</span></div>';
+            h += '<p class="dhikrlabel">' + it.label + '</p>';
             h += '<p class="dhikrtext">' + esc(it.t) + '</p>';
-            h += '<div class="actions">';
             if (it.n > 1) {
-                h += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + (n + 1) + ')') + '</button>';
-                if (n > 0) h += '<button type="button" class="btn btn-soft" data-gact="untick" data-key="' + key + '">➖ تراجع</button>';
+                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + (n + 1) + ' من ' + it.n + ')') + '</button>';
+                if (n > 0) h += '<button type="button" class="btn btn-soft" data-gact="untick" data-key="' + key + '">➖ تراجع واحدة</button>';
             } else {
-                h += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ قريته' : 'قريته') + '</button>';
+                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ قريته' : 'قريته') + '</button>';
             }
-            h += '</div></article>';
+            h += '</article>';
             return h;
         }).join('');
         el('dhikrProg-' + g.id).textContent = doneCount === g.items.length ? '✅ خلصت كل الأذكار، تقبل الله' : 'خلصت ' + doneCount + ' من ' + g.items.length + ' أذكار النهاردة';
+        el('gbar-' + g.id).style.width = Math.round(doneCount * 100 / g.items.length) + '%';
     }
 
     function renderDhikrGroups() {
