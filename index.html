@@ -715,6 +715,13 @@ textarea.input { min-height: 140px; resize: vertical; }
 
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(function () {});
+        // عند وصول نسخة جديدة من التطبيق، حدّث الصفحة مرة واحدة تلقائياً
+        var refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', function () {
+            if (refreshing) return;
+            refreshing = true;
+            location.reload();
+        });
     }
 
     renderAll();
