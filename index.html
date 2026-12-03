@@ -262,6 +262,16 @@ textarea.input { min-height: 140px; resize: vertical; }
 .navbtn .ic { font-size: 22px; line-height: 1.2; }
 .navbtn.nav-on { background: #4b5527; color: #fdfbf3; }
 .view[hidden] { display: none; }
+.exit-overlay { position: fixed; inset: 0; background: rgba(51, 46, 25, 0.45); display: flex; align-items: center; justify-content: center; z-index: 70; padding: 24px; }
+.exit-overlay[hidden] { display: none; }
+.exit-card { background: #fffdf6; border-radius: 20px; padding: 22px 18px; max-width: 320px; width: 100%; text-align: center; box-shadow: 0 6px 24px rgba(0, 0, 0, 0.25); display: flex; flex-direction: column; gap: 16px; }
+.exit-text { margin: 0; font-size: 19px; font-weight: 700; color: #3f381f; }
+.exit-btns { display: flex; gap: 10px; }
+.exit-btns .btn { flex: 1; }
+.achline { margin: 0; font-size: 16px; font-weight: 600; color: #4b5527; line-height: 1.9; }
+.achday { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #8a6d2f; }
+#view-achieve .card { background: #fdfaef; border: 1px solid #eee3c0; }
+#view-achieve .section { color: #8a6d2f; }
 
 /* ---------- الختمة: قارئ المصحف ---------- */
 .kstatus { text-align: center; font-weight: 700; color: #4b5527; margin: 4px 0 0; }
@@ -328,15 +338,23 @@ select.input { width: 100%; appearance: auto; }
         <div class="items" id="habitsList" style="margin-top:14px"></div>
     </div>
 
-    <!-- ===================== اليوميات ===================== -->
-    <div class="view" id="view-journal" hidden>
-        <section class="card" aria-label="يومية النهاردة">
-            <h2 class="section" id="journalTodayTitle">📔 يومية النهاردة</h2>
-            <textarea class="input" id="journalText" placeholder="اكتب اللي حصل النهاردة، اللي حسيته، أو أي حاجة عايز تفتكرها..." aria-label="يومية النهاردة"></textarea>
-            <button type="button" class="btn btn-primary" id="journalSave">احفظ اليومية</button>
+    <!-- ===================== الإنجازات ===================== -->
+    <div class="view" id="view-achieve" hidden>
+        <section class="card" aria-label="إنجازات النهاردة">
+            <h2 class="section" id="achTodayTitle">🏆 إنجازات النهاردة</h2>
+            <div id="achToday"></div>
         </section>
-        <p class="empty" id="journalEmpty" hidden style="margin-top:14px"></p>
-        <div class="items" id="journalList" style="margin-top:14px"></div>
+        <section class="card" aria-label="الأيام اللي فاتت" style="margin-top:14px">
+            <h2 class="section">📅 الأيام اللي فاتت</h2>
+            <p class="empty" id="achEmpty" hidden>لسه مفيش أيام متسجلة. كل يوم تستخدم فيه البرنامج هيتحفظ هنا لوحده.</p>
+            <div class="items" id="achPast"></div>
+        </section>
+        <section class="card" aria-label="اليوميات القديمة" style="margin-top:14px">
+            <h2 class="section">📔 اليوميات القديمة</h2>
+            <p class="tip-text">دي اليوميات اللي كتبتها قبل التحديث — محفوظة زي ما هي، مش هتتمسح.</p>
+            <button type="button" class="btn btn-soft" id="oldJournalToggle">عرض اليوميات القديمة</button>
+            <div class="items" id="oldJournalList" style="margin-top:14px" hidden></div>
+        </section>
     </div>
 
     <!-- ===================== الأوراد والأذكار ===================== -->
@@ -486,10 +504,20 @@ select.input { width: 100%; appearance: auto; }
     <p class="foot">مهامك وعاداتك ويومياتك وأورادك وختمتك، محفوظة على جهازك بس.</p>
 </div>
 
+<div class="exit-overlay" id="exitPrompt" hidden>
+    <div class="exit-card" role="alertdialog" aria-modal="true" aria-label="تأكيد الخروج">
+        <p class="exit-text">تريد الخروج من البرنامج؟</p>
+        <div class="exit-btns">
+            <button type="button" class="btn btn-soft" id="exitYes">نعم</button>
+            <button type="button" class="btn btn-primary" id="exitNo">لا</button>
+        </div>
+    </div>
+</div>
+
 <nav class="navbar" aria-label="الأقسام">
     <button type="button" class="navbtn nav-on" data-view="tasks"><span class="ic">✅</span><span>المهام</span></button>
     <button type="button" class="navbtn" data-view="habits"><span class="ic">🌱</span><span>العادات</span></button>
-    <button type="button" class="navbtn" data-view="journal"><span class="ic">📔</span><span>اليوميات</span></button>
+    <button type="button" class="navbtn" data-view="achieve"><span class="ic">🏆</span><span>الإنجازات</span></button>
     <button type="button" class="navbtn" data-view="awrad"><span class="ic">📿</span><span>الأذكار</span></button>
     <button type="button" class="navbtn" data-view="khatma"><span class="ic">📖</span><span>الختمة</span></button>
 </nav>
@@ -603,9 +631,9 @@ select.input { width: 100%; appearance: auto; }
         awrad: 'الأوراد والأذكار',
         khatma: 'الختمة'
     };
-    function switchView(v) {
+    function switchView(v, fromPop) {
         currentView = v;
-        ['tasks', 'habits', 'journal', 'awrad', 'khatma'].forEach(function (name) {
+        ['tasks', 'habits', 'achieve', 'awrad', 'khatma'].forEach(function (name) {
             el('view-' + name).hidden = name !== v;
         });
         document.querySelectorAll('.navbtn').forEach(function (b) {
@@ -613,9 +641,59 @@ select.input { width: 100%; appearance: auto; }
         });
         window.scrollTo(0, 0);
         renderAll();
+        if (!fromPop) navPush({ app: 1, view: v });
     }
     document.querySelectorAll('.navbtn').forEach(function (b) {
         b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
+    });
+
+    // ---------- زرار الرجوع زي البرامج العادية ----------
+    var ROOT_VIEW = 'tasks';
+    function navPush(state) { try { history.pushState(state, ''); } catch (e) {} }
+    function navArm() {
+        try {
+            history.replaceState({ app: 1, view: currentView, root: currentView === ROOT_VIEW }, '');
+            navPush({ app: 1, guard: 1 });
+        } catch (e) {}
+    }
+    navArm();
+    window.addEventListener('popstate', function (e) {
+        el('exitPrompt').hidden = true;
+        var st = e.state;
+        if (st && st.app) {
+            if (st.guard) {
+                switchView(ROOT_VIEW, true);
+                return;
+            }
+            if (st.view) {
+                if (st.root) {
+                    switchView(ROOT_VIEW, true);
+                    el('exitPrompt').hidden = false;
+                    return;
+                }
+                if (st.view === 'khatma' && !st.reader && !el('khatmaReader').hidden) {
+                    khBack();
+                    return;
+                }
+                switchView(st.view, true);
+                return;
+            }
+        }
+        navArm();
+    });
+    el('exitYes').addEventListener('click', function () {
+        el('exitPrompt').hidden = true;
+        try { history.back(); } catch (e) {}
+        setTimeout(function () {
+            try {
+                if (history.state && history.state.app && !history.state.guard) navPush({ app: 1, guard: 1 });
+                else if (!history.state || !history.state.app) navArm();
+            } catch (e) {}
+        }, 400);
+    });
+    el('exitNo').addEventListener('click', function () {
+        el('exitPrompt').hidden = true;
+        navPush({ app: 1, guard: 1 });
     });
 
     // ===================== المهام =====================
@@ -730,7 +808,7 @@ select.input { width: 100%; appearance: auto; }
         if (!task) return;
         if (act === 'toggle') {
             task.done = !task.done;
-            if (task.done) ding();
+            if (task.done) { ding(); achBump('tasks'); task.completedAt = Date.now(); }
             saveTasks(); renderTasks();
         } else if (act === 'notes') {
             notesOpenFor = notesOpenFor === id ? null : id;
@@ -827,7 +905,7 @@ select.input { width: 100%; appearance: auto; }
         if (!h) return;
         if (act === 'check') {
             var today = todayKey();
-            if (h.checks[today]) { delete h.checks[today]; } else { h.checks[today] = true; ding(); }
+            if (h.checks[today]) { delete h.checks[today]; } else { h.checks[today] = true; ding(); achBump('habits'); }
             saveHabits(); renderHabits();
         } else if (act === 'del') {
             if (confirmDelHabit !== id) { confirmDelHabit = id; renderHabits(); return; }
@@ -840,61 +918,93 @@ select.input { width: 100%; appearance: auto; }
     // ===================== اليوميات =====================
     var JKEY = 'journal.v1';
     var journal = load(JKEY, []);
-    var confirmDelEntry = null;
     function saveJournal() { persist(JKEY, journal); }
 
-    function renderJournal() {
+    // ===================== الإنجازات: سجل تلقائي لكل اللي بيعمله =====================
+    var AKEY = 'achievements.v1';
+    var ach = load(AKEY, {});
+    function saveAch() { persist(AKEY, ach); }
+    function achDay(day) {
+        var k = day || todayKey();
+        if (!ach[k]) ach[k] = {};
+        return ach[k];
+    }
+    function achTouch() { saveAch(); if (currentView === 'achieve') renderAchieve(); }
+    function achBump(field, n) {
+        var d = achDay();
+        d[field] = (d[field] || 0) + (n || 1);
+        achTouch();
+    }
+    function achDhikr(groupId) {
+        var d = achDay();
+        if (!d.dhikr) d.dhikr = {};
+        d.dhikr[groupId] = (d.dhikr[groupId] || 0) + 1;
+        achTouch();
+    }
+    function achGroupDone(groupId) {
+        var d = achDay();
+        if (!d.dhikrDone) d.dhikrDone = {};
+        if (!d.dhikrDone[groupId]) { d.dhikrDone[groupId] = true; achTouch(); }
+    }
+    function achPage(page) {
+        var d = achDay();
+        if (!d.pages) d.pages = {};
+        if (!d.pages[page]) { d.pages[page] = true; achTouch(); }
+    }
+    var ACH_DHIKR_NAMES = { sabah: '🌅 أذكار الصباح', masaa: '🌇 أذكار المساء', sleep: '🌙 أذكار النوم' };
+    function achHasData(d) {
+        return d && (d.tasks || d.habits || d.tasbih || d.awrad || (d.dhikr && Object.keys(d.dhikr).length) || (d.pages && Object.keys(d.pages).length));
+    }
+    function achLines(d) {
+        var lines = [];
+        if (d.tasks) lines.push('✅ مهام خلصتها: ' + Number(d.tasks).toLocaleString('ar-EG'));
+        if (d.habits) lines.push('🌱 عادات عملتها: ' + Number(d.habits).toLocaleString('ar-EG'));
+        var dg = d.dhikr || {};
+        ['sabah', 'masaa', 'sleep'].forEach(function (g) {
+            if (dg[g]) {
+                var doneFlag = d.dhikrDone && d.dhikrDone[g] ? ' — خلصتها كلها ✅' : '';
+                lines.push(ACH_DHIKR_NAMES[g] + ': ' + Number(dg[g]).toLocaleString('ar-EG') + ' ذكر' + doneFlag);
+            }
+        });
+        if (d.tasbih) lines.push('📿 تسبيح: ' + Number(d.tasbih).toLocaleString('ar-EG'));
+        if (d.awrad) lines.push('🗒 من أورادك: ' + Number(d.awrad).toLocaleString('ar-EG'));
+        var pg = d.pages ? Object.keys(d.pages).length : 0;
+        if (pg) lines.push('📖 صفحات قريتها من الختمة: ' + pg.toLocaleString('ar-EG'));
+        return lines;
+    }
+    function renderAchieve() {
         var today = todayKey();
-        el('journalTodayTitle').textContent = '📔 يومية ' + fmtDay(today);
-        var todayEntry = journal.filter(function (j) { return j.date === today; })[0];
-        var ta = el('journalText');
-        if (document.activeElement !== ta) ta.value = todayEntry ? todayEntry.text : '';
-
-        var past = journal.filter(function (j) { return j.date !== today; }).sort(function (a, b) { return b.at - a.at; });
-        var empty = el('journalEmpty');
-        if (past.length === 0) {
-            empty.hidden = false;
-            empty.textContent = 'مفيش يوميات قديمة. أول ما تكتب يومياتك هنا هتتجمع.';
-        } else {
-            empty.hidden = true;
-        }
-        el('journalList').innerHTML = past.map(function (j) {
-            var html = '<article class="task">';
-            html += '<div class="taskhead"><span class="due">🗓 ' + fmtDay(j.date) + '</span></div>';
-            html += '<span class="notetext">' + esc(j.text).replace(/\n/g, '<br>') + '</span>';
-            html += '<div class="actions">';
-            html += '<button type="button" class="btn ' + (confirmDelEntry === j.id ? 'btn-danger' : 'btn-soft') + '" data-act="del" data-id="' + j.id + '">' + (confirmDelEntry === j.id ? '🗑 تأكيد المسح' : '🗑 امسح') + '</button>';
-            html += '</div></article>';
-            return html;
+        el('achTodayTitle').textContent = '🏆 إنجازات ' + fmtDay(today) + ' • ' + HIJRI_FMT.format(new Date());
+        var lines = achLines(ach[today] || {});
+        el('achToday').innerHTML = lines.length
+            ? lines.map(function (l) { return '<p class="achline">' + l + '</p>'; }).join('')
+            : '<p class="empty">لسه مفيش إنجازات النهاردة. أي حاجة تعملها في البرنامج هتتسجل هنا لوحدها.</p>';
+        var days = Object.keys(ach).filter(function (k) { return k !== today && achHasData(ach[k]); }).sort().reverse();
+        el('achEmpty').hidden = days.length > 0;
+        el('achPast').innerHTML = days.map(function (k) {
+            var p = k.split('-').map(Number);
+            var dt = new Date(p[0], p[1] - 1, p[2]);
+            var h = '<article class="task">';
+            h += '<p class="achday">🗓 ' + HIJRI_FMT.format(dt) + ' • ' + fmtDay(k) + '</p>';
+            h += achLines(ach[k]).map(function (l) { return '<p class="achline">' + l + '</p>'; }).join('');
+            h += '</article>';
+            return h;
         }).join('');
     }
 
-    el('journalSave').addEventListener('click', function () {
-        var text = el('journalText').value.trim();
-        var today = todayKey();
-        var existing = journal.filter(function (j) { return j.date === today; })[0];
-        if (existing) {
-            if (!text) { journal = journal.filter(function (j) { return j.id !== existing.id; }); }
-            else { existing.text = text; existing.at = Date.now(); }
-        } else if (text) {
-            journal.unshift({ id: 'j-' + Date.now(), date: today, text: text, at: Date.now() });
-        }
-        saveJournal();
-        renderJournal();
-        if (text || existing) ding();
-        el('journalSave').textContent = '✅ اتحفظت';
-        setTimeout(function () { el('journalSave').textContent = 'احفظ اليومية'; }, 1500);
-    });
-
-    el('journalList').addEventListener('click', function (e) {
-        var btn = e.target.closest('button[data-act]');
-        if (!btn) return;
-        var id = btn.getAttribute('data-id');
-        if (btn.getAttribute('data-act') === 'del') {
-            if (confirmDelEntry !== id) { confirmDelEntry = id; renderJournal(); return; }
-            journal = journal.filter(function (j) { return j.id !== id; });
-            confirmDelEntry = null;
-            saveJournal(); renderJournal();
+    // ---------- اليوميات القديمة (للعرض بس — محفوظة زي ما هي) ----------
+    el('oldJournalToggle').addEventListener('click', function () {
+        var list = el('oldJournalList');
+        if (list.hidden) {
+            var entries = journal.slice().sort(function (a, b) { return b.at - a.at; });
+            list.innerHTML = entries.length ? entries.map(function (j) {
+                return '<article class="task"><div class="taskhead"><span class="due">🗓 ' + fmtDay(j.date) + '</span></div><span class="notetext">' + esc(j.text).replace(/\n/g, '<br>') + '</span></article>';
+            }).join('') : '<p class="empty">مفيش يوميات قديمة.</p>';
+            list.hidden = false;
+            el('oldJournalToggle').textContent = 'إخفاء اليوميات القديمة';
+        } else {
+            list.hidden = true;
+            el('oldJournalToggle').textContent = 'عرض اليوميات القديمة';
         }
     });
 
@@ -962,9 +1072,10 @@ select.input { width: 100%; appearance: auto; }
             var target = w.target || 1;
             if (target > 1) {
                 w.counts[today] = (w.counts[today] || 0) + 1;
+                achBump('awrad');
                 if (w.counts[today] >= target) ding();
             } else {
-                if (w.counts[today]) { delete w.counts[today]; } else { w.counts[today] = 1; ding(); }
+                if (w.counts[today]) { delete w.counts[today]; } else { w.counts[today] = 1; ding(); achBump('awrad'); }
             }
             saveAwrad(); renderAwrad();
             celebrate('mine', wasMine);
@@ -1223,6 +1334,7 @@ select.input { width: 100%; appearance: auto; }
     function fullComplete(id) {
         bigDing();
         toast(MSG_FULL[id], true);
+        if (id === 'sabah' || id === 'masaa' || id === 'sleep') achGroupDone(id);
     }
     function renderSummary() {
         var doneN = 0;
@@ -1260,6 +1372,7 @@ select.input { width: 100%; appearance: auto; }
     el('tasbihTap').addEventListener('click', function () {
         var was = groupAchieved('tasbih');
         tasbih.count++;
+        achBump('tasbih');
         if (tasbih.target > 0 && tasbih.count === tasbih.target) ding();
         persist(TKEY, tasbih);
         renderTasbih();
@@ -1348,9 +1461,10 @@ select.input { width: 100%; appearance: auto; }
             if (btn.getAttribute('data-gact') === 'tick') {
                 if (item.n > 1) {
                     dhikrState.counts[key] = n + 1;
+                    achDhikr(grp.id);
                     if (n + 1 === item.n) ding();
                 } else {
-                    if (n) { delete dhikrState.counts[key]; } else { dhikrState.counts[key] = 1; ding(); }
+                    if (n) { delete dhikrState.counts[key]; } else { dhikrState.counts[key] = 1; ding(); achDhikr(grp.id); }
                 }
             } else {
                 n = Math.max(0, n - 1);
@@ -1435,6 +1549,7 @@ select.input { width: 100%; appearance: auto; }
         kh.last = n;
         if (n > kh.max) kh.max = n;
         khSave();
+        achPage(n);
         if (n === KH_TOTAL && wasMax < KH_TOTAL) {
             bigDing();
             toast('ما شاء الله، وصلت لآخر صفحة في المصحف 🎉', true);
@@ -1442,8 +1557,10 @@ select.input { width: 100%; appearance: auto; }
         khShowPage();
     }
     function khShowPage() {
+        var enteringReader = el('khatmaReader').hidden;
         el('khatmaHome').hidden = true;
         el('khatmaReader').hidden = false;
+        if (enteringReader) navPush({ app: 1, view: 'khatma', reader: 1 });
         var img = el('krImg');
         img.src = khUrl(kh.last);
         img.alt = 'صفحة ' + kh.last + ' من مصحف المدينة';
@@ -1556,7 +1673,7 @@ select.input { width: 100%; appearance: auto; }
 
 
     // ===================== النسخة الاحتياطية =====================
-    var BACKUP_KEYS = ['tasks.v1', 'habits.v1', 'journal.v1', 'awrad.v1', 'tasbih.v1', 'dhikrgroups.v1', 'khatma.v1'];
+    var BACKUP_KEYS = ['tasks.v1', 'habits.v1', 'journal.v1', 'awrad.v1', 'tasbih.v1', 'dhikrgroups.v1', 'khatma.v1', 'achievements.v1'];
     function backupDoExport() {
         var data = { app: 'maham', backupVersion: 1, at: new Date().toISOString(), data: {} };
         BACKUP_KEYS.forEach(function (k) {
@@ -1600,12 +1717,12 @@ select.input { width: 100%; appearance: auto; }
         this.value = '';
     });
 
-    var demoView = location.hash.match(/^#demo-(habits|journal|awrad|khatma)$/);
+    var demoView = location.hash.match(/^#demo-(habits|achieve|awrad|khatma)$/);
 
     function renderAll() {
         renderTasks();
         renderHabits();
-        renderJournal();
+        renderAchieve();
         renderAwrad();
         renderTasbih();
         renderDhikrGroups();
