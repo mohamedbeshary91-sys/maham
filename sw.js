@@ -1,4 +1,4 @@
-var CACHE = 'mohamed-tasks-v14';
+var CACHE = 'mohamed-tasks-v15';
 var MUSHAF = 'mushaf-pages-v1';
 var ASSETS = [
   './',
@@ -17,7 +17,7 @@ self.addEventListener('activate', function (event) {
   event.waitUntil(
     caches.keys().then(function (keys) {
       return Promise.all(keys.map(function (key) {
-        if (key !== CACHE && key !== MUSHAF) return caches.delete(key);
+        if ((key.indexOf('mohamed-tasks-') === 0 || key.indexOf('mushaf-pages-') === 0) && key !== CACHE && key !== MUSHAF) return caches.delete(key);
       }));
     }).then(function () { return self.clients.claim(); })
   );
