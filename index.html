@@ -39,7 +39,7 @@ body {
 }
 .hero h1 { margin: 0; font-size: 30px; font-weight: 700; color: #fdfbf3; }
 .hero .sub { margin: 0; font-size: 16px; color: #d9d3bd; }
-.hdate { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #e8e2cd; }
+.hdate { margin: 4px 0 0; font-size: 15px; font-weight: 600; color: #d3cdb1; }
 .hwisdom { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: #c9c2a2; letter-spacing: 0.2px; }
 .count {
     margin-top: 6px;
@@ -515,12 +515,11 @@ select.input { width: 100%; appearance: auto; }
         return new Intl.DateTimeFormat('ar-EG', { day: 'numeric', month: 'long', hour: 'numeric', minute: '2-digit' }).format(new Date(ts));
     }
     // ---------- التاريخ: ميلادي + هجري، بيتحدثوا لوحدهم كل يوم ----------
-    var GREG_FMT = new Intl.DateTimeFormat('ar-EG', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     var HIJRI_FMT = new Intl.DateTimeFormat('ar-EG-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' });
     var dateTimer = null;
     function renderDate() {
         var now = new Date();
-        el('heroDate').textContent = GREG_FMT.format(now) + ' م • ' + HIJRI_FMT.format(now);
+        el('heroDate').textContent = HIJRI_FMT.format(now);
         if (dateTimer) clearTimeout(dateTimer);
         var next = new Date(now);
         next.setHours(24, 0, 5, 0);
@@ -705,6 +704,7 @@ select.input { width: 100%; appearance: auto; }
         duePickClear();
         saveTasks();
         renderTasks();
+        ding();
     }
 
     el('addBtn').addEventListener('click', addTask);
@@ -805,6 +805,7 @@ select.input { width: 100%; appearance: auto; }
         el('habitName').value = '';
         saveHabits();
         renderHabits();
+        ding();
     });
     el('habitName').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('habitAdd').click(); });
 
@@ -871,6 +872,7 @@ select.input { width: 100%; appearance: auto; }
         }
         saveJournal();
         renderJournal();
+        if (text || existing) ding();
         el('journalSave').textContent = '✅ اتحفظت';
         setTimeout(function () { el('journalSave').textContent = 'احفظ اليومية'; }, 1500);
     });
