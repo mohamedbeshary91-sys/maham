@@ -359,16 +359,23 @@ select.input { width: 100%; appearance: auto; }
 
     <!-- ===================== الأوراد والأذكار ===================== -->
     <div class="view" id="view-awrad" hidden>
+        <nav class="subtabs" id="ibadatTabs" aria-label="أقسام العبادات" style="margin-bottom:16px">
+            <button type="button" class="tab tab-on" data-isub="adhkar">📿 الأذكار</button>
+            <button type="button" class="tab" data-isub="farod">🕌 الفروض</button>
+            <button type="button" class="tab" data-isub="nawafil">🌟 النوافل</button>
+        </nav>
         <section class="card" aria-label="ملخص النهاردة" style="margin-bottom:16px">
             <p class="progress" id="summaryLine" style="text-align:center"></p>
             <div class="chips" id="summaryChips"></div>
         </section>
+        <div id="ibadatSub-adhkar">
         <nav class="subtabs" id="awradTabs" aria-label="أقسام الأذكار" style="margin-bottom:16px">
             <button type="button" class="tab tab-on" data-sub="tasbih">📿 السبحة</button>
             <button type="button" class="tab" data-sub="sabah">🌅 أذكار الصباح</button>
             <button type="button" class="tab" data-sub="masaa">🌇 أذكار المساء</button>
             <button type="button" class="tab" data-sub="sleep">🌙 أذكار النوم</button>
             <button type="button" class="tab" data-sub="mine">🗒 أورادي</button>
+            <button type="button" class="tab" data-sub="misc">🤲 متفرقة</button>
         </nav>
 
         <div class="awradsub" id="awradSub-tasbih">
@@ -430,7 +437,36 @@ select.input { width: 100%; appearance: auto; }
             <p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
             <div class="items" id="awradList" style="margin-top:14px"></div>
     </div>
+        <div class="awradsub" id="awradSub-misc" hidden>
+            <section class="card" aria-label="أذكار متفرقة">
+                <h2 class="section">🤲 أذكار متفرقة</h2>
+                <p class="progress" id="dhikrProg-misc"></p>
+                <div class="gbar"><span id="gbar-misc"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-misc" style="margin-top:14px"></div>
+        </div>
+        </div>
 
+        <div id="ibadatSub-farod" hidden>
+            <section class="card" aria-label="الفروض">
+                <h2 class="section">🕌 الفروض الخمسة</h2>
+                <p class="progress" id="farodProg"></p>
+                <div class="gbar"><span id="gbar-farod"></span></div>
+                <p class="tip-text">علّم على كل صلاة صليتها. العلامات بترجع من الأول كل يوم لوحدها.</p>
+            </section>
+            <div class="items" id="farodList" style="margin-top:14px"></div>
+        </div>
+
+        <div id="ibadatSub-nawafil" hidden>
+            <section class="card" aria-label="النوافل">
+                <h2 class="section">🌟 النوافل والسنن الرواتب</h2>
+                <p class="progress" id="nawafilProg"></p>
+                <div class="gbar"><span id="gbar-nawafil"></span></div>
+                <p class="tip-text">علّم على كل نافلة أو سنة عملتها. العلامات بترجع من الأول كل يوم لوحدها.</p>
+            </section>
+            <div class="items" id="nawafilList" style="margin-top:14px"></div>
+        </div>
         </div>
     </div>
 
@@ -518,7 +554,7 @@ select.input { width: 100%; appearance: auto; }
     <button type="button" class="navbtn nav-on" data-view="tasks"><span class="ic">✅</span><span>المهام</span></button>
     <button type="button" class="navbtn" data-view="habits"><span class="ic">🌱</span><span>العادات</span></button>
     <button type="button" class="navbtn" data-view="achieve"><span class="ic">🏆</span><span>الإنجازات</span></button>
-    <button type="button" class="navbtn" data-view="awrad"><span class="ic">📿</span><span>الأذكار</span></button>
+    <button type="button" class="navbtn" data-view="awrad"><span class="ic">🤲</span><span>العبادات</span></button>
     <button type="button" class="navbtn" data-view="khatma"><span class="ic">📖</span><span>الختمة</span></button>
 </nav>
 
@@ -573,13 +609,13 @@ select.input { width: 100%; appearance: auto; }
             if (!audioCtx) audioCtx = new AC();
             if (audioCtx.state === 'suspended') audioCtx.resume();
             var t = audioCtx.currentTime;
-            [[1318.51, 0, 0.09], [1046.5, 0.09, 0.22]].forEach(function (n) {
+            [[1318.51, 0, 0.07], [1760, 0.07, 0.15]].forEach(function (n) {
                 var o = audioCtx.createOscillator();
                 var g = audioCtx.createGain();
                 o.type = 'triangle';
                 o.frequency.value = n[0];
                 g.gain.setValueAtTime(0.0001, t + n[1]);
-                g.gain.exponentialRampToValueAtTime(0.12, t + n[1] + 0.015);
+                g.gain.exponentialRampToValueAtTime(0.28, t + n[1] + 0.012);
                 g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + n[2]);
                 o.connect(g); g.connect(audioCtx.destination);
                 o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.05);
@@ -608,13 +644,13 @@ select.input { width: 100%; appearance: auto; }
             if (!audioCtx) audioCtx = new AC();
             if (audioCtx.state === 'suspended') audioCtx.resume();
             var t = audioCtx.currentTime;
-            [[659.25, 0, 0.14], [880, 0.12, 0.14], [1174.66, 0.24, 0.3]].forEach(function (n) {
+            [[783.99, 0, 0.1], [1046.5, 0.09, 0.1], [1567.98, 0.18, 0.22]].forEach(function (n) {
                 var o = audioCtx.createOscillator();
                 var g = audioCtx.createGain();
                 o.type = 'sine';
                 o.frequency.value = n[0];
                 g.gain.setValueAtTime(0.0001, t + n[1]);
-                g.gain.exponentialRampToValueAtTime(0.1, t + n[1] + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.3, t + n[1] + 0.015);
                 g.gain.exponentialRampToValueAtTime(0.0001, t + n[1] + n[2]);
                 o.connect(g); g.connect(audioCtx.destination);
                 o.start(t + n[1]); o.stop(t + n[1] + n[2] + 0.05);
@@ -628,7 +664,7 @@ select.input { width: 100%; appearance: auto; }
         tasks: 'مفيش مهام شغالة',
         habits: 'العادات',
         journal: 'اليوميات',
-        awrad: 'الأوراد والأذكار',
+        awrad: 'العبادات',
         khatma: 'الختمة'
     };
     function switchView(v, fromPop) {
@@ -930,6 +966,11 @@ select.input { width: 100%; appearance: auto; }
         return ach[k];
     }
     function achTouch() { saveAch(); if (currentView === 'achieve') renderAchieve(); }
+    function achSet(field, value) {
+        var d = achDay();
+        d[field] = value;
+        achTouch();
+    }
     function achBump(field, n) {
         var d = achDay();
         d[field] = (d[field] || 0) + (n || 1);
@@ -951,16 +992,18 @@ select.input { width: 100%; appearance: auto; }
         if (!d.pages) d.pages = {};
         if (!d.pages[page]) { d.pages[page] = true; achTouch(); }
     }
-    var ACH_DHIKR_NAMES = { sabah: '🌅 أذكار الصباح', masaa: '🌇 أذكار المساء', sleep: '🌙 أذكار النوم' };
+    var ACH_DHIKR_NAMES = { sabah: '🌅 أذكار الصباح', masaa: '🌇 أذكار المساء', sleep: '🌙 أذكار النوم', misc: '🤲 أذكار متفرقة' };
     function achHasData(d) {
-        return d && (d.tasks || d.habits || d.tasbih || d.awrad || (d.dhikr && Object.keys(d.dhikr).length) || (d.pages && Object.keys(d.pages).length));
+        return d && (d.tasks || d.habits || d.tasbih || d.awrad || d.farod || d.nawafil || (d.dhikr && Object.keys(d.dhikr).length) || (d.pages && Object.keys(d.pages).length));
     }
     function achLines(d) {
         var lines = [];
+        if (d.farod) lines.push('🕌 فروض سجلتها: ' + Number(d.farod).toLocaleString('ar-EG') + ' من ٥');
+        if (d.nawafil) lines.push('🌟 نوافل وسنن عملتها: ' + Number(d.nawafil).toLocaleString('ar-EG') + ' من ٧');
         if (d.tasks) lines.push('✅ مهام خلصتها: ' + Number(d.tasks).toLocaleString('ar-EG'));
         if (d.habits) lines.push('🌱 عادات عملتها: ' + Number(d.habits).toLocaleString('ar-EG'));
         var dg = d.dhikr || {};
-        ['sabah', 'masaa', 'sleep'].forEach(function (g) {
+        ['sabah', 'masaa', 'sleep', 'misc'].forEach(function (g) {
             if (dg[g]) {
                 var doneFlag = d.dhikrDone && d.dhikrDone[g] ? ' — خلصتها كلها ✅' : '';
                 lines.push(ACH_DHIKR_NAMES[g] + ': ' + Number(dg[g]).toLocaleString('ar-EG') + ' ذكر' + doneFlag);
@@ -1290,23 +1333,49 @@ select.input { width: 100%; appearance: auto; }
         { id: 'sabah', name: 'أذكار الصباح' },
         { id: 'masaa', name: 'أذكار المساء' },
         { id: 'sleep', name: 'أذكار النوم' },
-        { id: 'mine', name: 'أورادي' }
+        { id: 'mine', name: 'أورادي' },
+        { id: 'misc', name: 'متفرقة' },
+        { id: 'farod', name: 'الفروض' },
+        { id: 'nawafil', name: 'النوافل' }
     ];
+    DHIKR_GROUPS.push({
+        id: 'misc',
+        title: 'أذكار متفرقة',
+        items: [
+            { label: 'الصلاة على النبي ﷺ', t: 'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ ﷺ', n: 1 },
+            { label: 'دعاء الكرب', t: 'لَا إِلَهَ إِلَّا اللهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ', n: 1 },
+            { label: 'دعاء الهم والحزن', t: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ', n: 1 },
+            { label: 'دعاء دخول الخلاء', t: 'بِسْمِ اللهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', n: 1 },
+            { label: 'دعاء الخروج من الخلاء', t: 'غُفْرَانَكَ', n: 1 },
+            { label: 'دعاء دخول المنزل', t: 'بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا', n: 1 },
+            { label: 'دعاء الخروج من المنزل', t: 'بِسْمِ اللهِ، تَوَكَّلْتُ عَلَى اللهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ', n: 1 }
+        ]
+    });
     var MSG_FIRST = {
         tasbih: '🌟 ما شاء الله! بدأت التسبيح النهاردة',
         sabah: '☀️ ما شاء الله! بدأت أذكار الصباح',
         masaa: '🌇 ما شاء الله! بدأت أذكار المساء',
         sleep: '🌙 ما شاء الله! بدأت أذكار النوم',
-        mine: '📿 برافو عليك! سجلت من أورادك النهاردة'
+        mine: '📿 برافو عليك! سجلت من أورادك النهاردة',
+        misc: '🤲 ما شاء الله! بدأت الأذكار المتفرقة',
+        farod: '🕌 ما شاء الله! بدأت تسجيل فروضك النهاردة',
+        nawafil: '🌟 ما شاء الله! بدأت النوافل والسنن النهاردة'
     };
     var MSG_FULL = {
         tasbih: '🤲 ما شاء الله! كمّلت عدد السبحة كامل',
         sabah: '🤲 تقبل الله! خلصت أذكار الصباح كلها',
         masaa: '🤲 تقبل الله! خلصت أذكار المساء كلها',
         sleep: '🤲 تقبل الله! خلصت أذكار النوم كلها',
-        mine: '🤲 ما شاء الله! خلصت كل أورادك النهاردة'
+        mine: '🤲 ما شاء الله! خلصت كل أورادك النهاردة',
+        misc: '🤲 تقبل الله! خلصت الأذكار المتفرقة كلها',
+        farod: '🤲 تقبل الله! سجلت الفروض الخمسة كلها',
+        nawafil: '🤲 تقبل الله! خلصت كل النوافل والسنن النهاردة'
     };
     function groupAchieved(id) {
+        if (id === 'farod' || id === 'nawafil') {
+            ensureSalahToday();
+            return Object.keys(salahState[id].checks).length > 0;
+        }
         if (id === 'tasbih') return tasbih.count > 0;
         if (id === 'mine') {
             var tk = todayKey();
@@ -1334,7 +1403,7 @@ select.input { width: 100%; appearance: auto; }
     function fullComplete(id) {
         bigDing();
         toast(MSG_FULL[id], true);
-        if (id === 'sabah' || id === 'masaa' || id === 'sleep') achGroupDone(id);
+        if (id === 'sabah' || id === 'masaa' || id === 'sleep' || id === 'misc') achGroupDone(id);
     }
     function renderSummary() {
         var doneN = 0;
@@ -1343,11 +1412,15 @@ select.input { width: 100%; appearance: auto; }
             if (a) doneN++;
             return '<button type="button" class="chip' + (a ? ' chip-on' : '') + '" data-chip="' + gm.id + '">' + (a ? '✅ ' : '') + gm.name + '</button>';
         }).join('');
-        el('summaryLine').textContent = doneN === 5 ? '🏆 ما شاء الله، يومك كامل! 5 من 5' : 'النهاردة: ' + doneN + ' من 5 أقسام';
+        el('summaryLine').textContent = doneN === GROUP_META.length ? '🏆 ما شاء الله، يومك كامل! ' + GROUP_META.length + ' من ' + GROUP_META.length : 'النهاردة: ' + doneN + ' من ' + GROUP_META.length + ' أقسام';
     }
     el('summaryChips').addEventListener('click', function (e) {
         var b = e.target.closest('button[data-chip]');
-        if (b) switchSub(b.getAttribute('data-chip'));
+        if (b) {
+            var c = b.getAttribute('data-chip');
+            if (c === 'farod' || c === 'nawafil') switchIbadat(c);
+            else { switchIbadat('adhkar'); switchSub(c); }
+        }
     });
 
     // ---------- السبحة ----------
@@ -1478,8 +1551,76 @@ select.input { width: 100%; appearance: auto; }
         });
     });
 
+    // ---------- الفروض والنوافل ----------
+    var SALAH_KEY = 'salah.v1';
+    var salahState = load(SALAH_KEY, null);
+    function ensureSalahToday() {
+        var tk = todayKey();
+        if (!salahState || salahState.date !== tk || !salahState.farod || !salahState.nawafil) {
+            salahState = { date: tk, farod: { checks: {} }, nawafil: { checks: {} } };
+            persist(SALAH_KEY, salahState);
+        }
+    }
+    var FAROD = [['fajr', 'صلاة الفجر'], ['duhr', 'صلاة الظهر'], ['asr', 'صلاة العصر'], ['maghrib', 'صلاة المغرب'], ['isha', 'صلاة العشاء']];
+    var NAWAFIL = [['sun_fajr', 'سنة الفجر: ركعتان قبلها'], ['sun_duhr_b', 'سنة الظهر: ركعتان قبلها'], ['sun_duhr_a', 'سنة الظهر: ركعتان بعدها'], ['sun_maghrib', 'سنة المغرب: ركعتان بعدها'], ['sun_isha', 'سنة العشاء: ركعتان بعدها'], ['duha', 'صلاة الضحى'], ['qiyam', 'قيام الليل']];
+    function salahFull(kind) {
+        var list = kind === 'farod' ? FAROD : NAWAFIL;
+        var box = salahState[kind].checks;
+        return list.every(function (x) { return box[x[0]]; });
+    }
+    function renderSalahKind(kind, list, listId, progId, barId) {
+        ensureSalahToday();
+        var box = salahState[kind].checks;
+        var done = 0;
+        el(listId).innerHTML = list.map(function (x) {
+            var on = !!box[x[0]];
+            if (on) done++;
+            var h = '<article class="task"><div class="taskhead"><span class="taskname">' + x[1] + '</span></div>';
+            h += '<div class="actions"><button type="button" class="btn ' + (on ? 'btn-primary' : 'btn-soft') + '" data-skind="' + kind + '" data-skey="' + x[0] + '">' + (on ? '✅ الحمد لله' : 'علّم لما تخلصها') + '</button></div></article>';
+            return h;
+        }).join('');
+        el(progId).textContent = done === list.length ? '✅ خلصتها كلها، تقبل الله' : 'خلصت ' + done + ' من ' + list.length + ' النهاردة';
+        el(barId).style.width = Math.round(done * 100 / list.length) + '%';
+    }
+    function renderSalah() {
+        renderSalahKind('farod', FAROD, 'farodList', 'farodProg', 'gbar-farod');
+        renderSalahKind('nawafil', NAWAFIL, 'nawafilList', 'nawafilProg', 'gbar-nawafil');
+    }
+    function salahToggle(kind, key) {
+        ensureSalahToday();
+        var was = groupAchieved(kind);
+        var wasFull = salahFull(kind);
+        var box = salahState[kind].checks;
+        if (box[key]) delete box[key]; else { box[key] = true; ding(); }
+        persist(SALAH_KEY, salahState);
+        achSet(kind, Object.keys(box).length);
+        renderSalah();
+        celebrate(kind, was);
+        if (!wasFull && salahFull(kind)) fullComplete(kind);
+        renderSummary();
+    }
+    ['farodList', 'nawafilList'].forEach(function (id) {
+        el(id).addEventListener('click', function (e) {
+            var btn = e.target.closest('button[data-skey]');
+            if (btn) salahToggle(btn.getAttribute('data-skind'), btn.getAttribute('data-skey'));
+        });
+    });
+
+    // ---------- التنقل بين أقسام العبادات ----------
+    var ISUBS = ['adhkar', 'farod', 'nawafil'];
+    function switchIbadat(sub) {
+        ISUBS.forEach(function (x) { el('ibadatSub-' + x).hidden = x !== sub; });
+        el('ibadatTabs').querySelectorAll('.tab').forEach(function (t) {
+            t.classList.toggle('tab-on', t.getAttribute('data-isub') === sub);
+        });
+    }
+    el('ibadatTabs').addEventListener('click', function (e) {
+        var btn = e.target.closest('button[data-isub]');
+        if (btn) switchIbadat(btn.getAttribute('data-isub'));
+    });
+
     // ---------- التنقل الداخلي في قسم الأذكار ----------
-    var SUBS = ['tasbih', 'sabah', 'masaa', 'sleep', 'mine'];
+    var SUBS = ['tasbih', 'sabah', 'masaa', 'sleep', 'mine', 'misc'];
     function switchSub(sub) {
         SUBS.forEach(function (s) {
             el('awradSub-' + s).hidden = s !== sub;
@@ -1673,7 +1814,7 @@ select.input { width: 100%; appearance: auto; }
 
 
     // ===================== النسخة الاحتياطية =====================
-    var BACKUP_KEYS = ['tasks.v1', 'habits.v1', 'journal.v1', 'awrad.v1', 'tasbih.v1', 'dhikrgroups.v1', 'khatma.v1', 'achievements.v1'];
+    var BACKUP_KEYS = ['tasks.v1', 'habits.v1', 'journal.v1', 'awrad.v1', 'tasbih.v1', 'dhikrgroups.v1', 'khatma.v1', 'achievements.v1', 'salah.v1'];
     function backupDoExport() {
         var data = { app: 'maham', backupVersion: 1, at: new Date().toISOString(), data: {} };
         BACKUP_KEYS.forEach(function (k) {
@@ -1726,6 +1867,7 @@ select.input { width: 100%; appearance: auto; }
         renderAwrad();
         renderTasbih();
         renderDhikrGroups();
+        renderSalah();
         renderSummary();
         renderKhatmaHome();
         renderDate();
