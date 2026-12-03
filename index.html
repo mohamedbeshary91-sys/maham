@@ -472,9 +472,14 @@ select.input { width: 100%; appearance: auto; }
         </div>
     </div>
 
-    <section class="card" aria-label="على تليفونك">
-        <h2 class="section">📱 خليه زي أي تطبيق</h2>
-        <p class="tip-text">من متصفح كروم على تليفونك: اضغط النقط التلاتة ⋮ واختار "إضافة إلى الشاشة الرئيسية" أو "تثبيت التطبيق". هتلاقي أيقونته على شاشتك وتفتحه بضغطة واحدة.</p>
+    <section class="card" aria-label="نسخة احتياطية">
+        <h2 class="section">نسخة احتياطية</h2>
+        <p class="tip-text">حمّل نسخة من كل بياناتك (مهامك وعاداتك ويومياتك وأذكارك وختمتك) واحتفظ بيها عندك، ورجّعها في أي وقت.</p>
+        <div class="addrow">
+            <button type="button" class="btn btn-soft" id="backupExport">⬇️ حمّل نسخة</button>
+            <button type="button" class="btn btn-soft" id="backupImport">⬆️ رجّع نسخة</button>
+        </div>
+        <input type="file" id="backupFile" accept="application/json,.json" hidden>
     </section>
 
     <p class="foot">كل حاجة متخزنة على الجهاز ده بس، ومفيش حاجة بتتبعت لأي حد. لو مسحت بيانات المتصفح، البيانات هتتمسح معاها.</p>
@@ -1544,6 +1549,52 @@ select.input { width: 100%; appearance: auto; }
         });
         el('dlAll').addEventListener('click', khDownloadAll);
     })();
+
+
+    // ===================== النسخة الاحتياطية =====================
+    var BACKUP_KEYS = ['tasks.v1', 'habits.v1', 'journal.v1', 'awrad.v1', 'tasbih.v1', 'dhikrgroups.v1', 'khatma.v1'];
+    function backupDoExport() {
+        var data = { app: 'maham', backupVersion: 1, at: new Date().toISOString(), data: {} };
+        BACKUP_KEYS.forEach(function (k) {
+            var v = localStorage.getItem(k);
+            if (v !== null) { try { data.data[k] = JSON.parse(v); } catch (e) {} }
+        });
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+        var a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'maham-backup-' + todayKey() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast('اتحمّلت النسخة الاحتياطية ✅');
+    }
+    function backupDoImport(file) {
+        var reader = new FileReader();
+        reader.onload = function () {
+            try {
+                var obj = JSON.parse(reader.result);
+                var data = obj && obj.data ? obj.data : obj;
+                var found = 0;
+                BACKUP_KEYS.forEach(function (k) { if (data && data[k] !== undefined) found++; });
+                if (!found) throw new Error('bad');
+                if (!confirm('رجوع النسخة هيستبدل البيانات الحالية بالنسخة المحفوظة. متأكد؟')) return;
+                BACKUP_KEYS.forEach(function (k) {
+                    if (data[k] !== undefined) localStorage.setItem(k, JSON.stringify(data[k]));
+                });
+                toast('اترجعت النسخة ✅');
+                setTimeout(function () { location.reload(); }, 700);
+            } catch (e) {
+                toast('الملف ده مش نسخة احتياطية صحيحة');
+            }
+        };
+        reader.readAsText(file);
+    }
+    el('backupExport').addEventListener('click', backupDoExport);
+    el('backupImport').addEventListener('click', function () { el('backupFile').click(); });
+    el('backupFile').addEventListener('change', function () {
+        if (this.files && this.files[0]) backupDoImport(this.files[0]);
+        this.value = '';
+    });
 
     var demoView = location.hash.match(/^#demo-(habits|journal|awrad|khatma)$/);
 
