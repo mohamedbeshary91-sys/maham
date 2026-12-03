@@ -381,13 +381,19 @@ select.input { width: 100%; appearance: auto; }
             <div class="chips" id="summaryChips"></div>
         </section>
         <div id="ibadatSub-adhkar">
-        <nav class="subtabs" id="awradTabs" aria-label="أقسام الأذكار" style="margin-bottom:16px">
+        <nav class="subtabs" id="awradTabs" aria-label="أقسام الأذكار" style="margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start">
             <button type="button" class="tab tab-on" data-sub="tasbih">📿 السبحة</button>
             <button type="button" class="tab" data-sub="sabah">🌅 أذكار الصباح</button>
             <button type="button" class="tab" data-sub="masaa">🌇 أذكار المساء</button>
             <button type="button" class="tab" data-sub="sleep">🌙 أذكار النوم</button>
             <button type="button" class="tab" data-sub="mine">🗒 أورادي</button>
-            <button type="button" class="tab" data-sub="misc">🤲 متفرقة</button>
+            <button type="button" class="tab" data-sub="hamn">💔 الهم والحزن</button>
+            <button type="button" class="tab" data-sub="manzil">🏠 المنزل</button>
+            <button type="button" class="tab" data-sub="khulaa">🚻 الخلاء</button>
+            <button type="button" class="tab" data-sub="karb">🤲 دعاء الكرب</button>
+            <button type="button" class="tab" data-sub="nabi">🌹 الصلاة على النبي</button>
+            <button type="button" class="tab" data-sub="istikhara">🕌 الاستخارة</button>
+            <button type="button" class="tab" data-sub="quran">📖 حفظ القرآن</button>
             <button type="button" class="tab" data-sub="names">🌟 الأسماء الحسنى</button>
         </nav>
 
@@ -450,14 +456,68 @@ select.input { width: 100%; appearance: auto; }
             <p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
             <div class="items" id="awradList" style="margin-top:14px"></div>
     </div>
-        <div class="awradsub" id="awradSub-misc" hidden>
-            <section class="card" aria-label="أذكار متفرقة">
-                <h2 class="section">🤲 أذكار متفرقة</h2>
-                <p class="progress" id="dhikrProg-misc"></p>
-                <div class="gbar"><span id="gbar-misc"></span></div>
+        <div class="awradsub" id="awradSub-hamn" hidden>
+            <section class="card" aria-label="أذكار الهم والحزن">
+                <h2 class="section">💔 أذكار الهم والحزن</h2>
+                <p class="progress" id="dhikrProg-hamn"></p>
+                <div class="gbar"><span id="gbar-hamn"></span></div>
                 <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
             </section>
-            <div class="items" id="dhikr-misc" style="margin-top:14px"></div>
+            <div class="items" id="dhikr-hamn" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-manzil" hidden>
+            <section class="card" aria-label="دخول المنزل والخروج منه">
+                <h2 class="section">🏠 دخول المنزل والخروج منه</h2>
+                <p class="progress" id="dhikrProg-manzil"></p>
+                <div class="gbar"><span id="gbar-manzil"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-manzil" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-khulaa" hidden>
+            <section class="card" aria-label="دخول الخلاء والخروج منه">
+                <h2 class="section">🚻 دخول الخلاء والخروج منه</h2>
+                <p class="progress" id="dhikrProg-khulaa"></p>
+                <div class="gbar"><span id="gbar-khulaa"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-khulaa" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-karb" hidden>
+            <section class="card" aria-label="دعاء الكرب">
+                <h2 class="section">🤲 دعاء الكرب</h2>
+                <p class="progress" id="dhikrProg-karb"></p>
+                <div class="gbar"><span id="gbar-karb"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-karb" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-nabi" hidden>
+            <section class="card" aria-label="الصلاة على النبي ﷺ">
+                <h2 class="section">🌹 الصلاة على النبي ﷺ</h2>
+                <p class="progress" id="dhikrProg-nabi"></p>
+                <div class="gbar"><span id="gbar-nabi"></span></div>
+                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+            </section>
+            <div class="items" id="dhikr-nabi" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-istikhara" hidden>
+            <section class="card" aria-label="دعاء الاستخارة">
+                <h2 class="section">🕌 دعاء الاستخارة</h2>
+                <p class="progress" id="dhikrProg-istikhara"></p>
+                <div class="gbar"><span id="gbar-istikhara"></span></div>
+                <p class="tip-text">الكيفية كما في حديث جابر في صحيح البخاري: تصلي ركعتين من غير الفريضة، ثم تقول الدعاء، وتسمي حاجتك مكان "هذا الأمر". وبعدها امض فيما يتيسر لك، فالخيرة فيما يسهّله الله لك. النص من كتاب "حصن المسلم".</p>
+            </section>
+            <div class="items" id="dhikr-istikhara" style="margin-top:14px"></div>
+        </div>
+        <div class="awradsub" id="awradSub-quran" hidden>
+            <section class="card" aria-label="دعاء حفظ القرآن">
+                <h2 class="section">📖 دعاء حفظ القرآن</h2>
+                <p class="progress" id="dhikrProg-quran"></p>
+                <div class="gbar"><span id="gbar-quran"></span></div>
+                <p class="tip-text">ملحوظة مهمة: لم يثبت عن النبي ﷺ دعاء مخصوص لحفظ القرآن (كما قرر الشيخ ابن باز، وموقع الإسلام سؤال وجواب). الدعاء الأول مشهور بين الناس لكن سنده ضعيف، فادع به على أنه دعاء عام لا سنة. والثاني آيات من سورة طه، وهو أصح ما يقال في طلب العلم.</p>
+            </section>
+            <div class="items" id="dhikr-quran" style="margin-top:14px"></div>
         </div>
         <div class="awradsub" id="awradSub-names" hidden>
             <section class="card" aria-label="أسماء الله الحسنى">
@@ -1019,7 +1079,7 @@ select.input { width: 100%; appearance: auto; }
         if (!d.pages) d.pages = {};
         if (!d.pages[page]) { d.pages[page] = true; achTouch(); }
     }
-    var ACH_DHIKR_NAMES = { sabah: '🌅 أذكار الصباح', masaa: '🌇 أذكار المساء', sleep: '🌙 أذكار النوم', misc: '🤲 أذكار متفرقة' };
+    var ACH_DHIKR_NAMES = { sabah: '🌅 أذكار الصباح', masaa: '🌇 أذكار المساء', sleep: '🌙 أذكار النوم', misc: '🤲 أذكار متفرقة', hamn: '💔 أذكار الهم والحزن', manzil: '🏠 أذكار المنزل', khulaa: '🚻 أذكار الخلاء', karb: '🤲 دعاء الكرب', nabi: '🌹 الصلاة على النبي', istikhara: '🕌 دعاء الاستخارة', quran: '📖 دعاء حفظ القرآن' };
     function achHasData(d) {
         return d && (d.tasks || d.habits || d.tasbih || d.awrad || d.farod || d.nawafil || (d.dhikr && Object.keys(d.dhikr).length) || (d.pages && Object.keys(d.pages).length));
     }
@@ -1030,10 +1090,10 @@ select.input { width: 100%; appearance: auto; }
         if (d.tasks) lines.push('✅ مهام خلصتها: ' + Number(d.tasks).toLocaleString('ar-EG'));
         if (d.habits) lines.push('🌱 عادات عملتها: ' + Number(d.habits).toLocaleString('ar-EG'));
         var dg = d.dhikr || {};
-        ['sabah', 'masaa', 'sleep', 'misc'].forEach(function (g) {
+        Object.keys(dg).forEach(function (g) {
             if (dg[g]) {
                 var doneFlag = d.dhikrDone && d.dhikrDone[g] ? ' — خلصتها كلها ✅' : '';
-                lines.push(ACH_DHIKR_NAMES[g] + ': ' + Number(dg[g]).toLocaleString('ar-EG') + ' ذكر' + doneFlag);
+                lines.push((ACH_DHIKR_NAMES[g] || g) + ': ' + Number(dg[g]).toLocaleString('ar-EG') + ' ذكر' + doneFlag);
             }
         });
         if (d.tasbih) lines.push('📿 تسبيح: ' + Number(d.tasbih).toLocaleString('ar-EG'));
@@ -1104,7 +1164,7 @@ select.input { width: 100%; appearance: auto; }
             }
             html += '</div><div class="actions">';
             if (target > 1) {
-                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ خلص النهاردة' : '➕ سجّلت (' + (count + 1) + ')') + '</button>';
+                html += '<button type="button" class="btn ' + (done ? 'btn-primary btn-small' : 'btn-soft') + '" data-act="tick" data-id="' + w.id + '">' + (done ? '✅ خلص النهاردة' : '➕ سجّلت (' + count + ')') + '</button>';
                 if (count > 0) {
                     html += '<button type="button" class="btn btn-soft" data-act="untick" data-id="' + w.id + '">➖ تراجع</button>';
                 }
@@ -1361,30 +1421,50 @@ select.input { width: 100%; appearance: auto; }
         { id: 'masaa', name: 'أذكار المساء' },
         { id: 'sleep', name: 'أذكار النوم' },
         { id: 'mine', name: 'أورادي' },
-        { id: 'misc', name: 'متفرقة' },
         { id: 'farod', name: 'الفروض' },
         { id: 'nawafil', name: 'النوافل' }
     ];
-    DHIKR_GROUPS.push({
-        id: 'misc',
-        title: 'أذكار متفرقة',
-        items: [
-            { label: 'الصلاة على النبي ﷺ', t: 'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ ﷺ', n: 1 },
-            { label: 'دعاء الكرب', t: 'لَا إِلَهَ إِلَّا اللهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ', n: 1 },
+    DHIKR_GROUPS.push(
+        { id: 'hamn', title: 'أذكار الهم والحزن', items: [
             { label: 'دعاء الهم والحزن', t: 'اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنَ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنَ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ وَقَهْرِ الرِّجَالِ', n: 1 },
-            { label: 'دعاء دخول الخلاء', t: 'بِسْمِ اللهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', n: 1 },
-            { label: 'دعاء الخروج من الخلاء', t: 'غُفْرَانَكَ', n: 1 },
+            { label: 'دعوة ذي النون', t: 'لَا إِلَهَ إِلَّا أَنْتَ سُبْحَانَكَ إِنِّي كُنْتُ مِنَ الظَّالِمِينَ', n: 1 },
+            { label: 'دعاء تفويض الأمر لله', t: 'اللَّهُمَّ رَحْمَتَكَ أَرْجُو فَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ، وَأَصْلِحْ لِي شَأْنِي كُلَّهُ، لَا إِلَهَ إِلَّا أَنْتَ', n: 1 }
+        ] },
+        { id: 'manzil', title: 'دخول المنزل والخروج منه', items: [
             { label: 'دعاء دخول المنزل', t: 'بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا', n: 1 },
             { label: 'دعاء الخروج من المنزل', t: 'بِسْمِ اللهِ، تَوَكَّلْتُ عَلَى اللهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ', n: 1 }
-        ]
-    });
+        ] },
+        { id: 'khulaa', title: 'دخول الخلاء والخروج منه', items: [
+            { label: 'دعاء دخول الخلاء', t: 'بِسْمِ اللهِ، اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ', n: 1 },
+            { label: 'دعاء الخروج من الخلاء', t: 'غُفْرَانَكَ', n: 1 }
+        ] },
+        { id: 'karb', title: 'دعاء الكرب', items: [
+            { label: 'دعاء الكرب', t: 'لَا إِلَهَ إِلَّا اللهُ الْعَظِيمُ الْحَلِيمُ، لَا إِلَهَ إِلَّا اللهُ رَبُّ الْعَرْشِ الْعَظِيمِ، لَا إِلَهَ إِلَّا اللهُ رَبُّ السَّمَاوَاتِ وَرَبُّ الْأَرْضِ وَرَبُّ الْعَرْشِ الْكَرِيمِ', n: 1 }
+        ] },
+        { id: 'nabi', title: 'الصلاة على النبي ﷺ', items: [
+            { label: 'الصلاة على النبي ﷺ', t: 'اللَّهُمَّ صَلِّ عَلَى سَيِّدِنَا مُحَمَّدٍ ﷺ', n: 1 }
+        ] },
+        { id: 'istikhara', title: 'دعاء الاستخارة', items: [
+            { label: 'دعاء الاستخارة (رواه البخاري)', t: 'اللَّهُمَّ إِنِّي أَسْتَخِيرُكَ بِعِلْمِكَ، وَأَسْتَقْدِرُكَ بِقُدْرَتِكَ، وَأَسْأَلُكَ مِنْ فَضْلِكَ الْعَظِيمِ، فَإِنَّكَ تَقْدِرُ وَلَا أَقْدِرُ، وَتَعْلَمُ وَلَا أَعْلَمُ، وَأَنْتَ عَلَّامُ الْغُيُوبِ، اللَّهُمَّ إِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ خَيْرٌ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاقْدُرْهُ لِي وَيَسِّرْهُ لِي ثُمَّ بَارِكْ لِي فِيهِ، وَإِنْ كُنْتَ تَعْلَمُ أَنَّ هَذَا الْأَمْرَ شَرٌّ لِي فِي دِينِي وَمَعَاشِي وَعَاقِبَةِ أَمْرِي فَاصْرِفْهُ عَنِّي وَاصْرِفْنِي عَنْهُ، وَاقْدُرْ لِي الْخَيْرَ حَيْثُ كَانَ ثُمَّ أَرْضِنِي بِهِ', n: 1 }
+        ] },
+        { id: 'quran', title: 'دعاء حفظ القرآن', items: [
+            { label: 'الدعاء المشهور لتثبيت الحفظ (سنده ضعيف)', t: 'اللَّهُمَّ أَخْرِجْنِي مِنْ ظُلُمَاتِ الْوَهْمِ، وَأَكْرِمْنِي بِنُورِ الْفَهْمِ، اللَّهُمَّ افْتَحْ عَلَيْنَا أَبْوَابَ رَحْمَتِكَ، وَانْشُرْ عَلَيْنَا خَزَائِنَ عُلُومِكَ، بِرَحْمَتِكَ يَا أَرْحَمَ الرَّاحِمِينَ', n: 1 },
+            { label: 'دعاء موسى عليه السلام من سورة طه (صحيح)', t: 'رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي وَاحْلُلْ عُقْدَةً مِنْ لِسَانِي يَفْقَهُوا قَوْلِي', n: 1 }
+        ] }
+    );
     var MSG_FIRST = {
         tasbih: '🌟 ما شاء الله! بدأت التسبيح النهاردة',
         sabah: '☀️ ما شاء الله! بدأت أذكار الصباح',
         masaa: '🌇 ما شاء الله! بدأت أذكار المساء',
         sleep: '🌙 ما شاء الله! بدأت أذكار النوم',
         mine: '📿 برافو عليك! سجلت من أورادك النهاردة',
-        misc: '🤲 ما شاء الله! بدأت الأذكار المتفرقة',
+        hamn: '💔 فرّجها الله! بدأت أذكار الهم والحزن',
+        manzil: '🏠 ما شاء الله! بدأت أذكار المنزل',
+        khulaa: '🚻 ما شاء الله! بدأت أذكار الخلاء',
+        karb: '🤲 فرّجها الله! بدأت دعاء الكرب',
+        nabi: '🌹 ما شاء الله! صليت على النبي ﷺ',
+        istikhara: '🕌 ما شاء الله! بدأت الاستخارة',
+        quran: '📖 ما شاء الله! دعوت لتثبيت الحفظ',
         farod: '🕌 ما شاء الله! بدأت تسجيل فروضك النهاردة',
         nawafil: '🌟 ما شاء الله! بدأت النوافل والسنن النهاردة'
     };
@@ -1394,7 +1474,13 @@ select.input { width: 100%; appearance: auto; }
         masaa: '🤲 تقبل الله! خلصت أذكار المساء كلها',
         sleep: '🤲 تقبل الله! خلصت أذكار النوم كلها',
         mine: '🤲 ما شاء الله! خلصت كل أورادك النهاردة',
-        misc: '🤲 تقبل الله! خلصت الأذكار المتفرقة كلها',
+        hamn: '🤲 تقبل الله! خلصت أذكار الهم والحزن',
+        manzil: '🤲 تقبل الله! خلصت أذكار المنزل',
+        khulaa: '🤲 تقبل الله! خلصت أذكار الخلاء',
+        karb: '🤲 تقبل الله! خلصت دعاء الكرب',
+        nabi: '🌹 تقبل الله! كثرت الصلاة على النبي ﷺ',
+        istikhara: '🕌 تقبل الله! خلصت الاستخارة',
+        quran: '📖 تقبل الله! خلصت دعاء حفظ القرآن',
         farod: '🤲 تقبل الله! سجلت الفروض الخمسة كلها',
         nawafil: '🤲 تقبل الله! خلصت كل النوافل والسنن النهاردة'
     };
@@ -1430,7 +1516,7 @@ select.input { width: 100%; appearance: auto; }
     function fullComplete(id) {
         bigDing();
         toast(MSG_FULL[id], true);
-        if (id === 'sabah' || id === 'masaa' || id === 'sleep' || id === 'misc') achGroupDone(id);
+        if (DHIKR_GROUPS.some(function (g) { return g.id === id; })) achGroupDone(id);
     }
     function renderSummary() {
         var doneN = 0;
@@ -1501,6 +1587,20 @@ select.input { width: 100%; appearance: auto; }
     // ---------- مجموعات الأذكار الجاهزة ----------
     var DGKEY = 'dhikrgroups.v1';
     var dhikrState = load(DGKEY, null);
+    (function migrateMiscCounts() {
+        var map = { 'misc:0': 'nabi:0', 'misc:1': 'karb:0', 'misc:2': 'hamn:0', 'misc:3': 'khulaa:0', 'misc:4': 'khulaa:1', 'misc:5': 'manzil:0', 'misc:6': 'manzil:1' };
+        if (!dhikrState || !dhikrState.counts) return;
+        var changed = false;
+        Object.keys(map).forEach(function (mk) {
+            if (dhikrState.counts[mk]) {
+                var nk = map[mk];
+                dhikrState.counts[nk] = Math.max(dhikrState.counts[nk] || 0, dhikrState.counts[mk]);
+                delete dhikrState.counts[mk];
+                changed = true;
+            }
+        });
+        if (changed) persist(DGKEY, dhikrState);
+    })();
     function ensureDhikrToday() {
         var tk = todayKey();
         if (!dhikrState || dhikrState.date !== tk || !dhikrState.counts) {
@@ -1519,7 +1619,7 @@ select.input { width: 100%; appearance: auto; }
             if (done) doneCount++;
             var h = '<article class="task">';
             h += '<div class="taskhead"><span class="dhikrnum">الذكر ' + (idx + 1) + ' من ' + g.items.length + '</span>';
-            h += '<span class="dhikrmeta">' + (it.n > 1 ? 'التكرار: ' + it.n + (n > 0 ? ' — عملت ' + n + ' من ' + it.n : '') : 'بتتقال مرة واحدة') + '</span></div>';
+            h += '<span class="dhikrmeta">' + (it.n > 1 ? 'التكرار: ' + it.n + ' — عملت ' + n + ' من ' + it.n : 'بتتقال مرة واحدة') + '</span></div>';
             h += '<p class="dhikrlabel">' + it.label + '</p>';
             if (it.b) {
                 h += it.b.map(function (bl) {
@@ -1531,7 +1631,7 @@ select.input { width: 100%; appearance: auto; }
                 h += '<p class="dhikrtext">' + esc(it.t) + '</p>';
             }
             if (it.n > 1) {
-                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + (n + 1) + ' من ' + it.n + ')') + '</button>';
+                h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ خلص النهاردة' : '➕ قريتها (' + n + ' من ' + it.n + ')') + '</button>';
                 if (n > 0) h += '<button type="button" class="btn btn-soft" data-gact="untick" data-key="' + key + '">➖ تراجع واحدة</button>';
             } else {
                 h += '<button type="button" class="btn dhikrbtn ' + (done ? 'btn-primary' : 'btn-soft') + '" data-gact="tick" data-key="' + key + '">' + (done ? '✅ قريته' : 'قريته') + '</button>';
@@ -1658,7 +1758,7 @@ select.input { width: 100%; appearance: auto; }
     });
 
     // ---------- التنقل الداخلي في قسم الأذكار ----------
-    var SUBS = ['tasbih', 'sabah', 'masaa', 'sleep', 'mine', 'misc', 'names'];
+    var SUBS = ['tasbih', 'sabah', 'masaa', 'sleep', 'mine', 'hamn', 'manzil', 'khulaa', 'karb', 'nabi', 'istikhara', 'quran', 'names'];
     function switchSub(sub) {
         SUBS.forEach(function (s) {
             el('awradSub-' + s).hidden = s !== sub;
