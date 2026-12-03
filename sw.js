@@ -1,4 +1,4 @@
-var CACHE = 'mohamed-tasks-v15';
+var CACHE = 'mohamed-tasks-v16';
 var MUSHAF = 'mushaf-pages-v1';
 var ASSETS = [
   './',
