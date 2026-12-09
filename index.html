@@ -75,7 +75,6 @@ body {
 textarea.input { min-height: 140px; resize: vertical; }
 .input:focus { outline: 2.5px solid #6b7a3a; outline-offset: -1px; }
 .input::placeholder { color: #a9a48e; }
-
 .datepick { display: flex; gap: 8px; flex: 1 1 100%; }
 .datepick .input { flex: 1; min-height: 52px; padding: 10px 8px; font-size: 16px; }
 .subtabs { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; padding-bottom: 6px; }
@@ -299,7 +298,6 @@ textarea.input { min-height: 140px; resize: vertical; }
 .achday { margin: 0 0 6px; font-size: 15px; font-weight: 700; color: #8a6d2f; }
 #view-achieve .card { background: #fdfaef; border: 1px solid #eee3c0; }
 #view-achieve .section { color: #8a6d2f; }
-
 /* ---------- الختمة: قارئ المصحف ---------- */
 .kstatus { text-align: center; font-weight: 700; color: #4b5527; margin: 4px 0 0; }
 .kdone { text-align: center; font-size: 20px; font-weight: 800; color: #4b5527; margin: 6px 0 12px; line-height: 1.9; }
@@ -317,400 +315,384 @@ textarea.input { min-height: 140px; resize: vertical; }
 .sname { flex: 1; font-weight: 700; font-size: 17px; }
 .spage { color: #8a8468; font-size: 13px; white-space: nowrap; }
 select.input { width: 100%; appearance: auto; }
+        .npdef .hazz{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.15);font-size:.95em}
+        .npdef .hazz b{opacity:.75}
 </style>
 </head>
 <body>
 <div class="wrap">
-    <header class="hero">
-        <h1>أهلاً محمد</h1>
-        <p class="hdate" id="heroDate"></p>
-        <p class="hwisdom">من أضاع الوقت تعرّض للمقت</p>
-    </header>
-
-    <!-- ===================== المهام ===================== -->
-    <div class="view" id="view-tasks">
-        <section class="card" aria-label="مهمة جديدة">
-            <h2 class="section">➕ مهمة جديدة</h2>
-            <input class="input" id="name" type="text" placeholder="اسم المهمة" aria-label="اسم المهمة">
-            <div class="addrow">
-                <div class="datepick" id="duePick" role="group" aria-label="معاد المهمة (اختياري)">
-                    <select class="input" id="dueD" aria-label="اليوم"><option value="">يوم</option></select>
-                    <select class="input" id="dueM" aria-label="الشهر"><option value="">شهر</option></select>
-                    <select class="input" id="dueY" aria-label="السنة"><option value="">سنة</option></select>
-                </div>
-                <button type="button" class="btn btn-primary" id="addBtn">ضيف المهمة</button>
-            </div>
-        </section>
-
-        <nav class="tabs" aria-label="عرض المهام" style="margin-top:18px">
-            <button type="button" class="tab tab-on" id="tabOpen">شغالة (0)</button>
-            <button type="button" class="tab" id="tabDone">خلصت (0)</button>
-        </nav>
-
-        <p class="empty" id="empty" hidden style="margin-top:14px"></p>
-        <div class="items" id="list" style="margin-top:14px"></div>
-    </div>
-
-    <!-- ===================== العادات ===================== -->
-    <div class="view" id="view-habits" hidden>
-        <section class="card" aria-label="عادة جديدة">
-            <h2 class="section">🌱 عادة جديدة</h2>
-            <div class="addrow">
-                <input class="input" id="habitName" type="text" placeholder="اسم العادة، مثال: مشي نص ساعة" aria-label="اسم العادة">
-                <button type="button" class="btn btn-primary" id="habitAdd">ضيف</button>
-            </div>
-            <p class="tip-text">كل يوم تعمل العادة، اضغط "تمت النهاردة". التطبيق بيعدّ الأيام الورا بعضها (السلسلة).</p>
-        </section>
-        <p class="empty" id="habitsEmpty" hidden style="margin-top:14px"></p>
-        <div class="items" id="habitsList" style="margin-top:14px"></div>
-    </div>
-
-    <!-- ===================== الإنجازات ===================== -->
-    <div class="view" id="view-achieve" hidden>
-        <section class="card" aria-label="إنجازات النهاردة">
-            <h2 class="section" id="achTodayTitle">🏆 إنجازات النهاردة</h2>
-            <div id="achToday"></div>
-        </section>
-        <section class="card" aria-label="الأيام اللي فاتت" style="margin-top:14px">
-            <h2 class="section">📅 الأيام اللي فاتت</h2>
-            <p class="empty" id="achEmpty" hidden>لسه مفيش أيام متسجلة. كل يوم تستخدم فيه البرنامج هيتحفظ هنا لوحده.</p>
-            <div class="items" id="achPast"></div>
-        </section>
-        <section class="card" aria-label="اليوميات القديمة" style="margin-top:14px">
-            <h2 class="section">📔 اليوميات القديمة</h2>
-            <p class="tip-text">دي اليوميات اللي كتبتها قبل التحديث — محفوظة زي ما هي، مش هتتمسح.</p>
-            <button type="button" class="btn btn-soft" id="oldJournalToggle">عرض اليوميات القديمة</button>
-            <div class="items" id="oldJournalList" style="margin-top:14px" hidden></div>
-        </section>
-    </div>
-
-    <!-- ===================== الأوراد والأذكار ===================== -->
-    <div class="view" id="view-awrad" hidden>
-        <nav class="subtabs" id="ibadatTabs" aria-label="أقسام العبادات" style="margin-bottom:16px">
-            <button type="button" class="tab tab-on" data-isub="adhkar">📿 الأذكار</button>
-            <button type="button" class="tab" data-isub="farod">🕌 الفروض</button>
-            <button type="button" class="tab" data-isub="nawafil">🌟 النوافل</button>
-        </nav>
-        <section class="card" aria-label="ملخص النهاردة" style="margin-bottom:16px">
-            <p class="progress" id="summaryLine" style="text-align:center"></p>
-            <div class="chips" id="summaryChips"></div>
-        </section>
-        <div id="ibadatSub-adhkar">
-        <nav class="subtabs" id="awradTabs" aria-label="أقسام الأذكار" style="margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start">
-            <button type="button" class="tab tab-on" data-sub="tasbih">📿 السبحة</button>
-            <button type="button" class="tab" data-sub="sabah">🌅 أذكار الصباح</button>
-            <button type="button" class="tab" data-sub="masaa">🌇 أذكار المساء</button>
-            <button type="button" class="tab" data-sub="sleep">🌙 أذكار النوم</button>
-            <button type="button" class="tab" data-sub="mine">🗒 أورادي</button>
-            <button type="button" class="tab" data-sub="hamn">💔 الهم والحزن</button>
-            <button type="button" class="tab" data-sub="manzil">🏠 المنزل</button>
-            <button type="button" class="tab" data-sub="khulaa">🚻 الخلاء</button>
-            <button type="button" class="tab" data-sub="karb">🤲 دعاء الكرب</button>
-            <button type="button" class="tab" data-sub="nabi">🌹 الصلاة على النبي</button>
-            <button type="button" class="tab" data-sub="istikhara">🕌 الاستخارة</button>
-            <button type="button" class="tab" data-sub="quran">📖 حفظ القرآن</button>
-            <button type="button" class="tab" data-sub="names">🌟 الأسماء الحسنى</button>
-        </nav>
-
-        <div class="awradsub" id="awradSub-tasbih">
-            <section class="card" aria-label="السبحة">
-                <h2 class="section">📿 السبحة</h2>
-                <button type="button" class="tasbih-btn" id="tasbihTap" aria-label="اضغط للتسبيح">0</button>
-                <p class="progress" id="tasbihProg" style="text-align:center"></p>
-                <div class="addrow">
-                    <input class="input num" id="tasbihTarget" type="number" min="1" inputmode="numeric" aria-label="عدد الهدف">
-                    <button type="button" class="btn btn-soft" id="tasbihSet">حدد الهدف</button>
-                </div>
-                <div class="actions">
-                    <button type="button" class="btn btn-soft" data-tpreset="33">٣٣</button>
-                    <button type="button" class="btn btn-soft" data-tpreset="100">١٠٠</button>
-                    <button type="button" class="btn btn-soft" data-tpreset="1000">١٠٠٠</button>
-                    <button type="button" class="btn btn-danger" id="tasbihReset">🔄 تصفير</button>
-                </div>
-                <p class="tip-text">اضغط على الرقم الكبير مع كل تسبيحة أو ذكر. العداد بيفضل محفوظ لحد ما تصفّره بنفسك من زرار "تصفير".</p>
-            </section>
-        </div>
-
-        <div class="awradsub" id="awradSub-sabah" hidden>
-            <section class="card" aria-label="أذكار الصباح">
-                <h2 class="section">🌅 أذكار الصباح</h2>
-                <p class="progress" id="dhikrProg-sabah"></p>
-                <div class="gbar"><span id="gbar-sabah"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-sabah" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-masaa" hidden>
-            <section class="card" aria-label="أذكار المساء">
-                <h2 class="section">🌇 أذكار المساء</h2>
-                <p class="progress" id="dhikrProg-masaa"></p>
-                <div class="gbar"><span id="gbar-masaa"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-masaa" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-sleep" hidden>
-            <section class="card" aria-label="أذكار النوم">
-                <h2 class="section">🌙 أذكار النوم</h2>
-                <p class="progress" id="dhikrProg-sleep"></p>
-                <div class="gbar"><span id="gbar-sleep"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-sleep" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-mine" hidden>
-        <section class="card" aria-label="ورد جديد">
-            <h2 class="section">📿 ورد أو ذكر جديد</h2>
-            <input class="input" id="wirdName" type="text" placeholder="مثال: الاستغفار، أذكار الصباح، سورة الملك" aria-label="اسم الورد أو الذكر">
-            <div class="addrow">
-                <input class="input num" id="wirdTarget" type="number" min="1" inputmode="numeric" placeholder="العدد" aria-label="العدد اليومي (اختياري)">
-                <button type="button" class="btn btn-primary" id="wirdAdd">ضيف الورد</button>
-            </div>
-            <p class="tip-text">لو الورد ليه عدد يومي اكتبه، ولو مرة واحدة بس في اليوم سيب العدد فاضي. العداد بيرجع من الأول كل يوم.</p>
-        </section>
-            <p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
-            <div class="items" id="awradList" style="margin-top:14px"></div>
-    </div>
-        <div class="awradsub" id="awradSub-hamn" hidden>
-            <section class="card" aria-label="أذكار الهم والحزن">
-                <h2 class="section">💔 أذكار الهم والحزن</h2>
-                <p class="progress" id="dhikrProg-hamn"></p>
-                <div class="gbar"><span id="gbar-hamn"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-hamn" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-manzil" hidden>
-            <section class="card" aria-label="دخول المنزل والخروج منه">
-                <h2 class="section">🏠 دخول المنزل والخروج منه</h2>
-                <p class="progress" id="dhikrProg-manzil"></p>
-                <div class="gbar"><span id="gbar-manzil"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-manzil" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-khulaa" hidden>
-            <section class="card" aria-label="دخول الخلاء والخروج منه">
-                <h2 class="section">🚻 دخول الخلاء والخروج منه</h2>
-                <p class="progress" id="dhikrProg-khulaa"></p>
-                <div class="gbar"><span id="gbar-khulaa"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-khulaa" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-karb" hidden>
-            <section class="card" aria-label="دعاء الكرب">
-                <h2 class="section">🤲 دعاء الكرب</h2>
-                <p class="progress" id="dhikrProg-karb"></p>
-                <div class="gbar"><span id="gbar-karb"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-karb" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-nabi" hidden>
-            <section class="card" aria-label="الصلاة على النبي ﷺ">
-                <h2 class="section">🌹 الصلاة على النبي ﷺ</h2>
-                <p class="progress" id="dhikrProg-nabi"></p>
-                <div class="gbar"><span id="gbar-nabi"></span></div>
-                <p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
-            </section>
-            <div class="items" id="dhikr-nabi" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-istikhara" hidden>
-            <section class="card" aria-label="دعاء الاستخارة">
-                <h2 class="section">🕌 دعاء الاستخارة</h2>
-                <p class="progress" id="dhikrProg-istikhara"></p>
-                <div class="gbar"><span id="gbar-istikhara"></span></div>
-                <p class="tip-text">الكيفية كما في حديث جابر في صحيح البخاري: تصلي ركعتين من غير الفريضة، ثم تقول الدعاء، وتسمي حاجتك مكان "هذا الأمر". وبعدها امض فيما يتيسر لك، فالخيرة فيما يسهّله الله لك. النص من كتاب "حصن المسلم".</p>
-            </section>
-            <div class="items" id="dhikr-istikhara" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-quran" hidden>
-            <section class="card" aria-label="دعاء حفظ القرآن">
-                <h2 class="section">📖 دعاء حفظ القرآن</h2>
-                <p class="progress" id="dhikrProg-quran"></p>
-                <div class="gbar"><span id="gbar-quran"></span></div>
-                <p class="tip-text">ملحوظة مهمة: لم يثبت عن النبي ﷺ دعاء مخصوص لحفظ القرآن (كما قرر الشيخ ابن باز، وموقع الإسلام سؤال وجواب). الدعاء الأول مشهور بين الناس لكن سنده ضعيف، فادع به على أنه دعاء عام لا سنة. والثاني آيات من سورة طه، وهو أصح ما يقال في طلب العلم.</p>
-            </section>
-            <div class="items" id="dhikr-quran" style="margin-top:14px"></div>
-        </div>
-        <div class="awradsub" id="awradSub-names" hidden>
-            <section class="card" aria-label="اسم النهاردة">
-                <h2 class="section">🌟 اسم النهاردة</h2>
-                <div class="ntoday">
-                    <p class="ntday">اسم كل يوم، بداية من النهاردة</p>
-                    <p class="ntname" id="ntName"></p>
-                    <p class="ntexp" id="ntExp"></p>
-                    <button type="button" class="btn btn-primary" id="ntOpen" style="margin-top:8px">افتح الاسم واذكر بيه</button>
-                </div>
-            </section>
-            <section class="card" aria-label="أسماء الله الحسنى" style="margin-top:14px">
-                <h2 class="section">🌟 أسماء الله الحسنى</h2>
-                <p class="tip-text">اضغط على أي اسم: تلاقي معناه، ومصدره، وعدّاد تحته.</p>
-                <input class="input" id="namesSearch" type="search" placeholder="ابحث عن اسم…" aria-label="بحث في الأسماء الحسنى" style="margin-top:6px">
-                <div class="names-grid" id="namesGrid"></div>
-            </section>
-            <section class="card" aria-label="المصادر" style="margin-top:14px">
-                <h2 class="section">📚 المصادر</h2>
-                <p class="tip-text">المعاني مبسطة من الكتابين دول، ومكتوبة تحت كل اسم.</p>
-                <div class="nlinks">
-                    <a href="https://media.rasoulallah.net/our_library/noor_book/tafser_smaa_allah_ahosna.pdf" target="_blank" rel="noopener">⬇️ تفسير أسماء الله الحسنى — السعدي (PDF مجانا)</a>
-                    <a href="https://shamela.ws/book/96493" target="_blank" rel="noopener">📖 شرح أسماء الله الحسنى — القحطاني (قراءة مجانا)</a>
-                    <a href="https://darzerrouk.com/products/%D8%B4%D8%B1%D8%AD-%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%89-%D9%85%D8%AD%D9%85%D8%AF-%D9%85%D8%AA%D9%88%D9%84%D9%8A-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D8%A7%D9%88%D9%8A" target="_blank" rel="noopener">🛒 كتاب الشيخ الشعراوي (للشراء من دار الزرقاء)</a>
-                </div>
-                <p class="tip-text">ملحوظة: كتاب السهروردي "شرح أسماء الله الحسنى" غير متاح بنسخة إلكترونية موثوقة، فلم نضعه. والترتيب المشهور للـ٩٩ اسما مبني على رواية الترمذي، وفي إسنادها كلام عند أهل العلم، والأسماء توقيفية نأخذها من الكتاب والسنة.</p>
-            </section>
-        </div>
-        </div>
-
-        <div id="ibadatSub-farod" hidden>
-            <section class="card" aria-label="الفروض">
-                <h2 class="section">🕌 الفروض الخمسة</h2>
-                <p class="progress" id="farodProg"></p>
-                <div class="gbar"><span id="gbar-farod"></span></div>
-                <p class="tip-text">علّم على كل صلاة صليتها. العلامات بترجع من الأول كل يوم لوحدها.</p>
-            </section>
-            <div class="items" id="farodList" style="margin-top:14px"></div>
-        </div>
-
-        <div id="ibadatSub-nawafil" hidden>
-            <section class="card" aria-label="النوافل">
-                <h2 class="section">🌟 النوافل والسنن الرواتب</h2>
-                <p class="progress" id="nawafilProg"></p>
-                <div class="gbar"><span id="gbar-nawafil"></span></div>
-                <p class="tip-text">علّم على كل نافلة أو سنة عملتها. العلامات بترجع من الأول كل يوم لوحدها.</p>
-            </section>
-            <div class="items" id="nawafilList" style="margin-top:14px"></div>
-        </div>
-        </div>
-    </div>
-
-    <!-- ===================== الختمة ===================== -->
-    <div class="view" id="view-khatma" hidden>
-        <div id="khatmaHome">
-            <section class="card" aria-label="ختمة القرآن الكريم">
-                <h2 class="section">📖 ختمة القرآن الكريم</h2>
-                <p class="tip-text">مصحف المدينة النبوية، طبعة مجمع الملك فهد لطباعة المصحف الشريف، 604 صفحات. كل ما تقرأ، التطبيق بيفتكر مكانك ويرجعلك له.</p>
-                <div class="gbar" style="margin:10px 0 6px"><span id="khatmaBar"></span></div>
-                <p class="kstatus" id="khatmaStatus"></p>
-                <div class="addrow" style="margin-top:12px">
-                    <button type="button" class="btn btn-primary" id="khatmaContinue"></button>
-                </div>
-                <div class="addrow" style="margin-top:10px">
-                    <button type="button" class="btn btn-soft" id="khatmaFirst">⏮ ابدأ من أول المصحف</button>
-                </div>
-                <div id="khatmaDone" hidden style="margin-top:14px">
-                    <p class="kdone">ما شاء الله، ختمت المصحف كامل 🎉<br>تقبل الله منك وجعله في ميزان حسناتك.</p>
-                    <button type="button" class="btn btn-primary" id="khatmaNew">🌱 ابدأ ختمة جديدة</button>
-                </div>
-            </section>
-            <section class="card" aria-label="الذهاب إلى مكان في المصحف">
-                <h2 class="section">🔖 روح لأي مكان في المصحف</h2>
-                <div class="addrow">
-                    <select class="input" id="jumpJuz" aria-label="اختيار الجزء"></select>
-                    <input class="input num" id="jumpPage" type="number" min="1" max="604" inputmode="numeric" placeholder="الصفحة" aria-label="رقم الصفحة">
-                </div>
-            </section>
-            <section class="card" aria-label="السور">
-                <h2 class="section">📚 السور</h2>
-                <input class="input" id="surahSearch" type="search" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في السور">
-                <div class="slist" id="surahList"></div>
-            </section>
-            <section class="card" aria-label="القراءة بدون إنترنت">
-                <h2 class="section">⬇️ القراءة من غير نت</h2>
-                <p class="tip-text">حمّل صفحات المصحف كلها مرة واحدة (حوالي 50 ميجا) وهتفضل محفوظة على جهازك، تقرأ منها حتى من غير إنترنت.</p>
-                <div class="gbar" style="margin:10px 0 6px"><span id="dlBar"></span></div>
-                <p class="kstatus" id="dlStatus"></p>
-                <div class="addrow" style="margin-top:10px">
-                    <button type="button" class="btn btn-soft" id="dlAll">⬇️ حمّل المصحف كامل</button>
-                </div>
-            </section>
-        </div>
-        <div id="khatmaReader" hidden>
-            <div class="krtop">
-                <button type="button" class="btn btn-soft" id="krBack">رجوع →</button>
-                <span class="krinfo" id="krInfo"></span>
-            </div>
-            <div class="krwrap">
-                <img id="krImg" alt="صفحة من مصحف المدينة">
-            </div>
-            <div class="krnav">
-                <button type="button" class="btn btn-soft" id="krPrev">السابقة ▶</button>
-                <button type="button" class="btn btn-primary" id="krNext">التالية ◀</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="namePage" hidden>
-        <div class="npinner">
-            <div class="nptop">
-                <button type="button" class="btn btn-soft" id="npBack">رجوع →</button>
-                <span class="krinfo" id="npPos"></span>
-            </div>
-            <section class="card" aria-label="الاسم">
-                <h2 class="npname" id="npName"></h2>
-                <p class="npdef" id="npDef"></p>
-                <p class="npsrc" id="npSrc"></p>
-            </section>
-            <section class="card" aria-label="العدّاد">
-                <button type="button" class="tasbih-btn" id="npTap" aria-label="اضغط للذكر">0</button>
-                <p class="progress" id="npProg" style="text-align:center"></p>
-                <div class="chips" id="npTargets"></div>
-                <div class="addrow">
-                    <input class="input num" id="npCustom" type="number" min="1" inputmode="numeric" placeholder="عدد مخصوص" aria-label="عدد مخصوص">
-                    <button type="button" class="btn btn-soft" id="npCustomSet">حدد</button>
-                </div>
-                <div class="actions">
-                    <button type="button" class="btn btn-primary" id="npRoundDone">✅ الجولة تمت</button>
-                    <button type="button" class="btn btn-soft" id="npReset">🔄 تصفير الجولة</button>
-                </div>
-                <p class="progress" id="npRounds" style="text-align:center"></p>
-            </section>
-            <section class="card" aria-label="باقي الأسماء">
-                <div class="actions">
-                    <button type="button" class="btn btn-soft" id="npPrev">▶ الاسم السابق</button>
-                    <button type="button" class="btn btn-soft" id="npNext">الاسم التالي ◀</button>
-                </div>
-            </section>
-        </div>
-    </div>
-
-    <section class="card" aria-label="نسخة احتياطية">
-        <h2 class="section">نسخة احتياطية</h2>
-        <p class="tip-text">حمّل نسخة من كل بياناتك (مهامك وعاداتك ويومياتك وأذكارك وختمتك) واحتفظ بيها عندك، ورجّعها في أي وقت.</p>
-        <div class="addrow">
-            <button type="button" class="btn btn-soft" id="backupExport">⬇️ حمّل نسخة</button>
-            <button type="button" class="btn btn-soft" id="backupImport">⬆️ رجّع نسخة</button>
-        </div>
-        <input type="file" id="backupFile" accept="application/json,.json" hidden>
-    </section>
-
-    <p class="foot">كل حاجة متخزنة على الجهاز ده بس، ومفيش حاجة بتتبعت لأي حد. لو مسحت بيانات المتصفح، البيانات هتتمسح معاها.</p>
-    <p class="foot">مهامك وعاداتك ويومياتك وأورادك وختمتك، محفوظة على جهازك بس.</p>
+<header class="hero">
+<h1>أهلاً محمد</h1>
+<p class="hdate" id="heroDate"></p>
+<p class="hwisdom">من أضاع الوقت تعرّض للمقت</p>
+</header>
+<!-- ===================== المهام ===================== -->
+<div class="view" id="view-tasks">
+<section class="card" aria-label="مهمة جديدة">
+<h2 class="section">➕ مهمة جديدة</h2>
+<input class="input" id="name" type="text" placeholder="اسم المهمة" aria-label="اسم المهمة">
+<div class="addrow">
+<div class="datepick" id="duePick" role="group" aria-label="معاد المهمة (اختياري)">
+<select class="input" id="dueD" aria-label="اليوم"><option value="">يوم</option></select>
+<select class="input" id="dueM" aria-label="الشهر"><option value="">شهر</option></select>
+<select class="input" id="dueY" aria-label="السنة"><option value="">سنة</option></select>
 </div>
-
-<div class="exit-overlay" id="exitPrompt" hidden>
-    <div class="exit-card" role="alertdialog" aria-modal="true" aria-label="تأكيد الخروج">
-        <p class="exit-text">تريد الخروج من البرنامج؟</p>
-        <div class="exit-btns">
-            <button type="button" class="btn btn-soft" id="exitYes">نعم</button>
-            <button type="button" class="btn btn-primary" id="exitNo">لا</button>
-        </div>
-    </div>
+<button type="button" class="btn btn-primary" id="addBtn">ضيف المهمة</button>
 </div>
-
-<nav class="navbar" aria-label="الأقسام">
-    <button type="button" class="navbtn nav-on" data-view="tasks"><span class="ic">✅</span><span>المهام</span></button>
-    <button type="button" class="navbtn" data-view="habits"><span class="ic">🌱</span><span>العادات</span></button>
-    <button type="button" class="navbtn" data-view="achieve"><span class="ic">🏆</span><span>الإنجازات</span></button>
-    <button type="button" class="navbtn" data-view="awrad"><span class="ic">🤲</span><span>العبادات</span></button>
-    <button type="button" class="navbtn" data-view="khatma"><span class="ic">📖</span><span>الختمة</span></button>
+</section>
+<nav class="tabs" aria-label="عرض المهام" style="margin-top:18px">
+<button type="button" class="tab tab-on" id="tabOpen">شغالة (0)</button>
+<button type="button" class="tab" id="tabDone">خلصت (0)</button>
 </nav>
-
+<p class="empty" id="empty" hidden style="margin-top:14px"></p>
+<div class="items" id="list" style="margin-top:14px"></div>
+</div>
+<!-- ===================== العادات ===================== -->
+<div class="view" id="view-habits" hidden>
+<section class="card" aria-label="عادة جديدة">
+<h2 class="section">🌱 عادة جديدة</h2>
+<div class="addrow">
+<input class="input" id="habitName" type="text" placeholder="اسم العادة، مثال: مشي نص ساعة" aria-label="اسم العادة">
+<button type="button" class="btn btn-primary" id="habitAdd">ضيف</button>
+</div>
+<p class="tip-text">كل يوم تعمل العادة، اضغط "تمت النهاردة". التطبيق بيعدّ الأيام الورا بعضها (السلسلة).</p>
+</section>
+<p class="empty" id="habitsEmpty" hidden style="margin-top:14px"></p>
+<div class="items" id="habitsList" style="margin-top:14px"></div>
+</div>
+<!-- ===================== الإنجازات ===================== -->
+<div class="view" id="view-achieve" hidden>
+<section class="card" aria-label="إنجازات النهاردة">
+<h2 class="section" id="achTodayTitle">🏆 إنجازات النهاردة</h2>
+<div id="achToday"></div>
+</section>
+<section class="card" aria-label="الأيام اللي فاتت" style="margin-top:14px">
+<h2 class="section">📅 الأيام اللي فاتت</h2>
+<p class="empty" id="achEmpty" hidden>لسه مفيش أيام متسجلة. كل يوم تستخدم فيه البرنامج هيتحفظ هنا لوحده.</p>
+<div class="items" id="achPast"></div>
+</section>
+<section class="card" aria-label="اليوميات القديمة" style="margin-top:14px">
+<h2 class="section">📔 اليوميات القديمة</h2>
+<p class="tip-text">دي اليوميات اللي كتبتها قبل التحديث — محفوظة زي ما هي، مش هتتمسح.</p>
+<button type="button" class="btn btn-soft" id="oldJournalToggle">عرض اليوميات القديمة</button>
+<div class="items" id="oldJournalList" style="margin-top:14px" hidden></div>
+</section>
+</div>
+<!-- ===================== الأوراد والأذكار ===================== -->
+<div class="view" id="view-awrad" hidden>
+<nav class="subtabs" id="ibadatTabs" aria-label="أقسام العبادات" style="margin-bottom:16px">
+<button type="button" class="tab tab-on" data-isub="adhkar">📿 الأذكار</button>
+<button type="button" class="tab" data-isub="farod">🕌 الفروض</button>
+<button type="button" class="tab" data-isub="nawafil">🌟 النوافل</button>
+</nav>
+<section class="card" aria-label="ملخص النهاردة" style="margin-bottom:16px">
+<p class="progress" id="summaryLine" style="text-align:center"></p>
+<div class="chips" id="summaryChips"></div>
+</section>
+<div id="ibadatSub-adhkar">
+<nav class="subtabs" id="awradTabs" aria-label="أقسام الأذكار" style="margin-bottom:16px;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start">
+<button type="button" class="tab tab-on" data-sub="tasbih">📿 السبحة</button>
+<button type="button" class="tab" data-sub="sabah">🌅 أذكار الصباح</button>
+<button type="button" class="tab" data-sub="masaa">🌇 أذكار المساء</button>
+<button type="button" class="tab" data-sub="sleep">🌙 أذكار النوم</button>
+<button type="button" class="tab" data-sub="mine">🗒 أورادي</button>
+<button type="button" class="tab" data-sub="hamn">💔 الهم والحزن</button>
+<button type="button" class="tab" data-sub="manzil">🏠 المنزل</button>
+<button type="button" class="tab" data-sub="khulaa">🚻 الخلاء</button>
+<button type="button" class="tab" data-sub="karb">🤲 دعاء الكرب</button>
+<button type="button" class="tab" data-sub="nabi">🌹 الصلاة على النبي</button>
+<button type="button" class="tab" data-sub="istikhara">🕌 الاستخارة</button>
+<button type="button" class="tab" data-sub="quran">📖 حفظ القرآن</button>
+<button type="button" class="tab" data-sub="names">🌟 الأسماء الحسنى</button>
+</nav>
+<div class="awradsub" id="awradSub-tasbih">
+<section class="card" aria-label="السبحة">
+<h2 class="section">📿 السبحة</h2>
+<button type="button" class="tasbih-btn" id="tasbihTap" aria-label="اضغط للتسبيح">0</button>
+<p class="progress" id="tasbihProg" style="text-align:center"></p>
+<div class="addrow">
+<input class="input num" id="tasbihTarget" type="number" min="1" inputmode="numeric" aria-label="عدد الهدف">
+<button type="button" class="btn btn-soft" id="tasbihSet">حدد الهدف</button>
+</div>
+<div class="actions">
+<button type="button" class="btn btn-soft" data-tpreset="33">٣٣</button>
+<button type="button" class="btn btn-soft" data-tpreset="100">١٠٠</button>
+<button type="button" class="btn btn-soft" data-tpreset="1000">١٠٠٠</button>
+<button type="button" class="btn btn-danger" id="tasbihReset">🔄 تصفير</button>
+</div>
+<p class="tip-text">اضغط على الرقم الكبير مع كل تسبيحة أو ذكر. العداد بيفضل محفوظ لحد ما تصفّره بنفسك من زرار "تصفير".</p>
+</section>
+</div>
+<div class="awradsub" id="awradSub-sabah" hidden>
+<section class="card" aria-label="أذكار الصباح">
+<h2 class="section">🌅 أذكار الصباح</h2>
+<p class="progress" id="dhikrProg-sabah"></p>
+<div class="gbar"><span id="gbar-sabah"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-sabah" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-masaa" hidden>
+<section class="card" aria-label="أذكار المساء">
+<h2 class="section">🌇 أذكار المساء</h2>
+<p class="progress" id="dhikrProg-masaa"></p>
+<div class="gbar"><span id="gbar-masaa"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-masaa" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-sleep" hidden>
+<section class="card" aria-label="أذكار النوم">
+<h2 class="section">🌙 أذكار النوم</h2>
+<p class="progress" id="dhikrProg-sleep"></p>
+<div class="gbar"><span id="gbar-sleep"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار مع كل مرة تقول فيها الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-sleep" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-mine" hidden>
+<section class="card" aria-label="ورد جديد">
+<h2 class="section">📿 ورد أو ذكر جديد</h2>
+<input class="input" id="wirdName" type="text" placeholder="مثال: الاستغفار، أذكار الصباح، سورة الملك" aria-label="اسم الورد أو الذكر">
+<div class="addrow">
+<input class="input num" id="wirdTarget" type="number" min="1" inputmode="numeric" placeholder="العدد" aria-label="العدد اليومي (اختياري)">
+<button type="button" class="btn btn-primary" id="wirdAdd">ضيف الورد</button>
+</div>
+<p class="tip-text">لو الورد ليه عدد يومي اكتبه، ولو مرة واحدة بس في اليوم سيب العدد فاضي. العداد بيرجع من الأول كل يوم.</p>
+</section>
+<p class="empty" id="awradEmpty" hidden style="margin-top:14px"></p>
+<div class="items" id="awradList" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-hamn" hidden>
+<section class="card" aria-label="أذكار الهم والحزن">
+<h2 class="section">💔 أذكار الهم والحزن</h2>
+<p class="progress" id="dhikrProg-hamn"></p>
+<div class="gbar"><span id="gbar-hamn"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-hamn" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-manzil" hidden>
+<section class="card" aria-label="دخول المنزل والخروج منه">
+<h2 class="section">🏠 دخول المنزل والخروج منه</h2>
+<p class="progress" id="dhikrProg-manzil"></p>
+<div class="gbar"><span id="gbar-manzil"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-manzil" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-khulaa" hidden>
+<section class="card" aria-label="دخول الخلاء والخروج منه">
+<h2 class="section">🚻 دخول الخلاء والخروج منه</h2>
+<p class="progress" id="dhikrProg-khulaa"></p>
+<div class="gbar"><span id="gbar-khulaa"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-khulaa" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-karb" hidden>
+<section class="card" aria-label="دعاء الكرب">
+<h2 class="section">🤲 دعاء الكرب</h2>
+<p class="progress" id="dhikrProg-karb"></p>
+<div class="gbar"><span id="gbar-karb"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-karb" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-nabi" hidden>
+<section class="card" aria-label="الصلاة على النبي ﷺ">
+<h2 class="section">🌹 الصلاة على النبي ﷺ</h2>
+<p class="progress" id="dhikrProg-nabi"></p>
+<div class="gbar"><span id="gbar-nabi"></span></div>
+<p class="tip-text">النصوص من كتاب "حصن المسلم". اضغط الزرار لما تقول الذكر، والعداد بيرجع من الأول كل يوم لوحده.</p>
+</section>
+<div class="items" id="dhikr-nabi" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-istikhara" hidden>
+<section class="card" aria-label="دعاء الاستخارة">
+<h2 class="section">🕌 دعاء الاستخارة</h2>
+<p class="progress" id="dhikrProg-istikhara"></p>
+<div class="gbar"><span id="gbar-istikhara"></span></div>
+<p class="tip-text">الكيفية كما في حديث جابر في صحيح البخاري: تصلي ركعتين من غير الفريضة، ثم تقول الدعاء، وتسمي حاجتك مكان "هذا الأمر". وبعدها امض فيما يتيسر لك، فالخيرة فيما يسهّله الله لك. النص من كتاب "حصن المسلم".</p>
+</section>
+<div class="items" id="dhikr-istikhara" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-quran" hidden>
+<section class="card" aria-label="دعاء حفظ القرآن">
+<h2 class="section">📖 دعاء حفظ القرآن</h2>
+<p class="progress" id="dhikrProg-quran"></p>
+<div class="gbar"><span id="gbar-quran"></span></div>
+<p class="tip-text">ملحوظة مهمة: لم يثبت عن النبي ﷺ دعاء مخصوص لحفظ القرآن (كما قرر الشيخ ابن باز، وموقع الإسلام سؤال وجواب). الدعاء الأول مشهور بين الناس لكن سنده ضعيف، فادع به على أنه دعاء عام لا سنة. والثاني آيات من سورة طه، وهو أصح ما يقال في طلب العلم.</p>
+</section>
+<div class="items" id="dhikr-quran" style="margin-top:14px"></div>
+</div>
+<div class="awradsub" id="awradSub-names" hidden>
+<section class="card" aria-label="اسم النهاردة">
+<h2 class="section">🌟 اسم النهاردة</h2>
+<div class="ntoday">
+<p class="ntday">اسم كل يوم، بداية من النهاردة</p>
+<p class="ntname" id="ntName"></p>
+<p class="ntexp" id="ntExp"></p>
+<button type="button" class="btn btn-primary" id="ntOpen" style="margin-top:8px">افتح الاسم واذكر بيه</button>
+</div>
+</section>
+<section class="card" aria-label="أسماء الله الحسنى" style="margin-top:14px">
+<h2 class="section">🌟 أسماء الله الحسنى</h2>
+<p class="tip-text">اضغط على أي اسم: تلاقي معناه، ومصدره، وعدّاد تحته.</p>
+<input class="input" id="namesSearch" type="search" placeholder="ابحث عن اسم…" aria-label="بحث في الأسماء الحسنى" style="margin-top:6px">
+<div class="names-grid" id="namesGrid"></div>
+</section>
+<section class="card" aria-label="المصادر" style="margin-top:14px">
+<h2 class="section">📚 المصادر</h2>
+<p class="tip-text">المعاني كلها من كلام الغزالي نفسه في «المقصد الأسنى»، ورقم الصفحة مكتوب تحت كل اسم.</p>
+<div class="nlinks">
+<a href="https://shamela.ws/book/6465" target="_blank" rel="noopener">📖 المقصد الأسنى في شرح أسماء الله الحسنى — الغزالي (قراءة مجانا)</a>
+<a href="https://darzerrouk.com/products/%D8%B4%D8%B1%D8%AD-%D8%A3%D8%B3%D9%85%D8%A7%D8%A1-%D8%A7%D9%84%D9%84%D9%87-%D8%A7%D9%84%D8%AD%D8%B3%D9%86%D9%89-%D9%85%D8%AD%D9%85%D8%AF-%D9%85%D8%AA%D9%88%D9%84%D9%8A-%D8%A7%D9%84%D8%B4%D8%B9%D8%B1%D8%A7%D9%88%D9%8A" target="_blank" rel="noopener">🛒 كتاب الشيخ الشعراوي (للشراء من دار الزرقاء)</a>
+</div>
+<p class="tip-text">ملحوظة: شرح الأسماء عند الغزالي مرتب على غير الترتيب المشهور، فجمعنا كل اسم في مكانه من الترتيب المعروف مع رقم صفحته. والترتيب المشهور للـ٩٩ اسما مبني على رواية الترمذي، وفي إسنادها كلام عند أهل العلم، والأسماء توقيفية نأخذها من الكتاب والسنة.</p>
+</section>
+</div>
+</div>
+<div id="ibadatSub-farod" hidden>
+<section class="card" aria-label="الفروض">
+<h2 class="section">🕌 الفروض الخمسة</h2>
+<p class="progress" id="farodProg"></p>
+<div class="gbar"><span id="gbar-farod"></span></div>
+<p class="tip-text">علّم على كل صلاة صليتها. العلامات بترجع من الأول كل يوم لوحدها.</p>
+</section>
+<div class="items" id="farodList" style="margin-top:14px"></div>
+</div>
+<div id="ibadatSub-nawafil" hidden>
+<section class="card" aria-label="النوافل">
+<h2 class="section">🌟 النوافل والسنن الرواتب</h2>
+<p class="progress" id="nawafilProg"></p>
+<div class="gbar"><span id="gbar-nawafil"></span></div>
+<p class="tip-text">علّم على كل نافلة أو سنة عملتها. العلامات بترجع من الأول كل يوم لوحدها.</p>
+</section>
+<div class="items" id="nawafilList" style="margin-top:14px"></div>
+</div>
+</div>
+</div>
+<!-- ===================== الختمة ===================== -->
+<div class="view" id="view-khatma" hidden>
+<div id="khatmaHome">
+<section class="card" aria-label="ختمة القرآن الكريم">
+<h2 class="section">📖 ختمة القرآن الكريم</h2>
+<p class="tip-text">مصحف المدينة النبوية، طبعة مجمع الملك فهد لطباعة المصحف الشريف، 604 صفحات. كل ما تقرأ، التطبيق بيفتكر مكانك ويرجعلك له.</p>
+<div class="gbar" style="margin:10px 0 6px"><span id="khatmaBar"></span></div>
+<p class="kstatus" id="khatmaStatus"></p>
+<div class="addrow" style="margin-top:12px">
+<button type="button" class="btn btn-primary" id="khatmaContinue"></button>
+</div>
+<div class="addrow" style="margin-top:10px">
+<button type="button" class="btn btn-soft" id="khatmaFirst">⏮ ابدأ من أول المصحف</button>
+</div>
+<div id="khatmaDone" hidden style="margin-top:14px">
+<p class="kdone">ما شاء الله، ختمت المصحف كامل 🎉<br>تقبل الله منك وجعله في ميزان حسناتك.</p>
+<button type="button" class="btn btn-primary" id="khatmaNew">🌱 ابدأ ختمة جديدة</button>
+</div>
+</section>
+<section class="card" aria-label="الذهاب إلى مكان في المصحف">
+<h2 class="section">🔖 روح لأي مكان في المصحف</h2>
+<div class="addrow">
+<select class="input" id="jumpJuz" aria-label="اختيار الجزء"></select>
+<input class="input num" id="jumpPage" type="number" min="1" max="604" inputmode="numeric" placeholder="الصفحة" aria-label="رقم الصفحة">
+</div>
+</section>
+<section class="card" aria-label="السور">
+<h2 class="section">📚 السور</h2>
+<input class="input" id="surahSearch" type="search" placeholder="ابحث باسم السورة أو رقمها…" aria-label="بحث في السور">
+<div class="slist" id="surahList"></div>
+</section>
+<section class="card" aria-label="القراءة بدون إنترنت">
+<h2 class="section">⬇️ القراءة من غير نت</h2>
+<p class="tip-text">حمّل صفحات المصحف كلها مرة واحدة (حوالي 50 ميجا) وهتفضل محفوظة على جهازك، تقرأ منها حتى من غير إنترنت.</p>
+<div class="gbar" style="margin:10px 0 6px"><span id="dlBar"></span></div>
+<p class="kstatus" id="dlStatus"></p>
+<div class="addrow" style="margin-top:10px">
+<button type="button" class="btn btn-soft" id="dlAll">⬇️ حمّل المصحف كامل</button>
+</div>
+</section>
+</div>
+<div id="khatmaReader" hidden>
+<div class="krtop">
+<button type="button" class="btn btn-soft" id="krBack">رجوع →</button>
+<span class="krinfo" id="krInfo"></span>
+</div>
+<div class="krwrap">
+<img id="krImg" alt="صفحة من مصحف المدينة">
+</div>
+<div class="krnav">
+<button type="button" class="btn btn-soft" id="krPrev">السابقة ▶</button>
+<button type="button" class="btn btn-primary" id="krNext">التالية ◀</button>
+</div>
+</div>
+</div>
+<div id="namePage" hidden>
+<div class="npinner">
+<div class="nptop">
+<button type="button" class="btn btn-soft" id="npBack">رجوع →</button>
+<span class="krinfo" id="npPos"></span>
+</div>
+<section class="card" aria-label="الاسم">
+<h2 class="npname" id="npName"></h2>
+<p class="npdef" id="npDef"></p>
+<p class="npsrc" id="npSrc"></p>
+</section>
+<section class="card" aria-label="العدّاد">
+<button type="button" class="tasbih-btn" id="npTap" aria-label="اضغط للذكر">0</button>
+<p class="progress" id="npProg" style="text-align:center"></p>
+<div class="chips" id="npTargets"></div>
+<div class="addrow">
+<input class="input num" id="npCustom" type="number" min="1" inputmode="numeric" placeholder="عدد مخصوص" aria-label="عدد مخصوص">
+<button type="button" class="btn btn-soft" id="npCustomSet">حدد</button>
+</div>
+<div class="actions">
+<button type="button" class="btn btn-primary" id="npRoundDone">✅ الجولة تمت</button>
+<button type="button" class="btn btn-soft" id="npReset">🔄 تصفير الجولة</button>
+</div>
+<p class="progress" id="npRounds" style="text-align:center"></p>
+</section>
+<section class="card" aria-label="باقي الأسماء">
+<div class="actions">
+<button type="button" class="btn btn-soft" id="npPrev">▶ الاسم السابق</button>
+<button type="button" class="btn btn-soft" id="npNext">الاسم التالي ◀</button>
+</div>
+</section>
+</div>
+</div>
+<section class="card" aria-label="نسخة احتياطية">
+<h2 class="section">نسخة احتياطية</h2>
+<p class="tip-text">حمّل نسخة من كل بياناتك (مهامك وعاداتك ويومياتك وأذكارك وختمتك) واحتفظ بيها عندك، ورجّعها في أي وقت.</p>
+<div class="addrow">
+<button type="button" class="btn btn-soft" id="backupExport">⬇️ حمّل نسخة</button>
+<button type="button" class="btn btn-soft" id="backupImport">⬆️ رجّع نسخة</button>
+</div>
+<input type="file" id="backupFile" accept="application/json,.json" hidden>
+</section>
+<p class="foot">كل حاجة متخزنة على الجهاز ده بس، ومفيش حاجة بتتبعت لأي حد. لو مسحت بيانات المتصفح، البيانات هتتمسح معاها.</p>
+<p class="foot">مهامك وعاداتك ويومياتك وأورادك وختمتك، محفوظة على جهازك بس.</p>
+</div>
+<div class="exit-overlay" id="exitPrompt" hidden>
+<div class="exit-card" role="alertdialog" aria-modal="true" aria-label="تأكيد الخروج">
+<p class="exit-text">تريد الخروج من البرنامج؟</p>
+<div class="exit-btns">
+<button type="button" class="btn btn-soft" id="exitYes">نعم</button>
+<button type="button" class="btn btn-primary" id="exitNo">لا</button>
+</div>
+</div>
+</div>
+<nav class="navbar" aria-label="الأقسام">
+<button type="button" class="navbtn nav-on" data-view="tasks"><span class="ic">✅</span><span>المهام</span></button>
+<button type="button" class="navbtn" data-view="habits"><span class="ic">🌱</span><span>العادات</span></button>
+<button type="button" class="navbtn" data-view="achieve"><span class="ic">🏆</span><span>الإنجازات</span></button>
+<button type="button" class="navbtn" data-view="awrad"><span class="ic">🤲</span><span>العبادات</span></button>
+<button type="button" class="navbtn" data-view="khatma"><span class="ic">📖</span><span>الختمة</span></button>
+</nav>
+<script src="names.js"></script>
 <script>
 (function () {
     'use strict';
-
     // ---------- أدوات مشتركة ----------
     var el = function (id) { return document.getElementById(id); };
     function load(key, fallback) {
@@ -745,7 +727,6 @@ select.input { width: 100%; appearance: auto; }
         dateTimer = setTimeout(renderDate, next - now);
     }
     document.addEventListener('visibilitychange', function () { if (!document.hidden) renderDate(); });
-
     // ---------- صوت قصير لطيف عند الإنجاز ----------
     var audioCtx = null;
     function ding() {
@@ -771,7 +752,6 @@ select.input { width: 100%; appearance: auto; }
             });
         } catch (e) {}
     }
-
     // ---------- رسائل تشجيع قصيرة ----------
     var toastEl = null;
     var toastTimer = null;
@@ -806,7 +786,6 @@ select.input { width: 100%; appearance: auto; }
             });
         } catch (e) {}
     }
-
     // ---------- التنقل بين الأقسام ----------
     var currentView = 'tasks';
     var viewTitles = {
@@ -831,7 +810,6 @@ select.input { width: 100%; appearance: auto; }
     document.querySelectorAll('.navbtn').forEach(function (b) {
         b.addEventListener('click', function () { switchView(b.getAttribute('data-view')); });
     });
-
     // ---------- زرار الرجوع زي البرامج العادية ----------
     var ROOT_VIEW = 'tasks';
     function navPush(state) { try { history.pushState(state, ''); } catch (e) {} }
@@ -884,15 +862,12 @@ select.input { width: 100%; appearance: auto; }
         el('exitPrompt').hidden = true;
         navPush({ app: 1, guard: 1 });
     });
-
     // ===================== المهام =====================
     var KEY = 'tasks.v1';
     var tasks = load(KEY, []);
-
     var tab = 'open';
     var notesOpenFor = null;
     var confirmDelete = null;
-
     var nameInput = el('name');
     // منتقي تاريخ عربي: ٣ قوائم (يوم/شهر/سنة) عشان متلخبطش في RTL
     var AR_MONTHS = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
@@ -910,9 +885,7 @@ select.input { width: 100%; appearance: auto; }
         return yv + '-' + String(mv).padStart(2, '0') + '-' + String(dv).padStart(2, '0');
     }
     function duePickClear() { el('dueD').value = ''; el('dueM').value = ''; el('dueY').value = ''; }
-
     function saveTasks() { persist(KEY, tasks); }
-
     function openTasks() {
         return tasks.filter(function (t) { return !t.done; }).sort(function (a, b) {
             return (a.due || '9999-12-31').localeCompare(b.due || '9999-12-31') || b.createdAt - a.createdAt;
@@ -921,18 +894,15 @@ select.input { width: 100%; appearance: auto; }
     function doneTasks() {
         return tasks.filter(function (t) { return t.done; }).sort(function (a, b) { return b.createdAt - a.createdAt; });
     }
-
     function renderTasks() {
         var open = openTasks();
         var done = doneTasks();
         var shown = tab === 'open' ? open : done;
         var today = todayKey();
-
         el('tabOpen').textContent = 'شغالة (' + open.length + ')';
         el('tabDone').textContent = 'خلصت (' + done.length + ')';
         el('tabOpen').className = tab === 'open' ? 'tab tab-on' : 'tab';
         el('tabDone').className = tab === 'done' ? 'tab tab-on' : 'tab';
-
         var empty = el('empty');
         if (shown.length === 0) {
             empty.hidden = false;
@@ -940,7 +910,6 @@ select.input { width: 100%; appearance: auto; }
         } else {
             empty.hidden = true;
         }
-
         var html = shown.map(function (task) {
             var overdue = !task.done && task.due !== '' && task.due < today;
             var h = '<article class="task">';
@@ -971,7 +940,6 @@ select.input { width: 100%; appearance: auto; }
         }).join('');
         el('list').innerHTML = html;
     }
-
     function addTask() {
         var trimmed = nameInput.value.trim();
         if (!trimmed) return;
@@ -982,12 +950,10 @@ select.input { width: 100%; appearance: auto; }
         renderTasks();
         ding();
     }
-
     el('addBtn').addEventListener('click', addTask);
     nameInput.addEventListener('keydown', function (e) { if (e.key === 'Enter') addTask(); });
     el('tabOpen').addEventListener('click', function () { tab = 'open'; renderTasks(); });
     el('tabDone').addEventListener('click', function () { tab = 'done'; renderTasks(); });
-
     el('list').addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-act]');
         if (!btn) return;
@@ -1016,7 +982,6 @@ select.input { width: 100%; appearance: auto; }
             addNote(id);
         }
     });
-
     function addNote(id) {
         var ni = el('noteInput');
         if (!ni) return;
@@ -1029,13 +994,11 @@ select.input { width: 100%; appearance: auto; }
         notesOpenFor = id;
         renderTasks();
     }
-
     // ===================== العادات =====================
     var HKEY = 'habits.v1';
     var habits = load(HKEY, []);
     var confirmDelHabit = null;
     function saveHabits() { persist(HKEY, habits); }
-
     function streakOf(habit) {
         var s = 0;
         var d = new Date();
@@ -1050,7 +1013,6 @@ select.input { width: 100%; appearance: auto; }
         if (n <= 10) return '🔥 ' + n + ' أيام ورا بعض';
         return '🔥 ' + n + ' يوم ورا بعض';
     }
-
     function renderHabits() {
         var today = todayKey();
         var empty = el('habitsEmpty');
@@ -1073,7 +1035,6 @@ select.input { width: 100%; appearance: auto; }
             return html;
         }).join('');
     }
-
     el('habitAdd').addEventListener('click', function () {
         var trimmed = el('habitName').value.trim();
         if (!trimmed) return;
@@ -1084,7 +1045,6 @@ select.input { width: 100%; appearance: auto; }
         ding();
     });
     el('habitName').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('habitAdd').click(); });
-
     el('habitsList').addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-act]');
         if (!btn) return;
@@ -1103,12 +1063,10 @@ select.input { width: 100%; appearance: auto; }
             saveHabits(); renderHabits();
         }
     });
-
     // ===================== اليوميات =====================
     var JKEY = 'journal.v1';
     var journal = load(JKEY, []);
     function saveJournal() { persist(JKEY, journal); }
-
     // ===================== الإنجازات: سجل تلقائي لكل اللي بيعمله =====================
     var AKEY = 'achievements.v1';
     var ach = load(AKEY, {});
@@ -1187,7 +1145,6 @@ select.input { width: 100%; appearance: auto; }
             return h;
         }).join('');
     }
-
     // ---------- اليوميات القديمة (للعرض بس — محفوظة زي ما هي) ----------
     el('oldJournalToggle').addEventListener('click', function () {
         var list = el('oldJournalList');
@@ -1203,13 +1160,11 @@ select.input { width: 100%; appearance: auto; }
             el('oldJournalToggle').textContent = 'عرض اليوميات القديمة';
         }
     });
-
     // ===================== الأوراد والأذكار =====================
     var WKEY = 'awrad.v1';
     var awrad = load(WKEY, []);
     var confirmDelWird = null;
     function saveAwrad() { persist(WKEY, awrad); }
-
     function renderAwrad() {
         var today = todayKey();
         var empty = el('awradEmpty');
@@ -1242,7 +1197,6 @@ select.input { width: 100%; appearance: auto; }
             return html;
         }).join('');
     }
-
     el('wirdAdd').addEventListener('click', function () {
         var trimmed = el('wirdName').value.trim();
         if (!trimmed) return;
@@ -1254,7 +1208,6 @@ select.input { width: 100%; appearance: auto; }
         renderAwrad();
     });
     el('wirdName').addEventListener('keydown', function (e) { if (e.key === 'Enter') el('wirdAdd').click(); });
-
     el('awradList').addEventListener('click', function (e) {
         var btn = e.target.closest('button[data-act]');
         if (!btn) return;
@@ -1290,8 +1243,6 @@ select.input { width: 100%; appearance: auto; }
             renderSummary();
         }
     });
-
-
     // ===================== السبحة والأذكار الجاهزة =====================
     var DHIKR_GROUPS = [
         {
@@ -1479,7 +1430,6 @@ select.input { width: 100%; appearance: auto; }
                 ]
         }
 ];
-
     // ---------- إنجاز النهاردة: تشجيع على أي بداية واحتفال أكبر بالإتمام ----------
     var GROUP_META = [
         { id: 'tasbih', name: 'السبحة' },
@@ -1601,13 +1551,11 @@ select.input { width: 100%; appearance: auto; }
             else { switchIbadat('adhkar'); switchSub(c); }
         }
     });
-
     // ---------- السبحة ----------
     var TKEY = 'tasbih.v1';
     var tasbih = load(TKEY, null) || { count: 0, target: 33 };
     if (typeof tasbih.count !== 'number') tasbih.count = 0;
     if (typeof tasbih.target !== 'number') tasbih.target = 33;
-
     function renderTasbih() {
         var reached = tasbih.target > 0 && tasbih.count >= tasbih.target;
         el('tasbihTap').textContent = tasbih.count;
@@ -1620,7 +1568,6 @@ select.input { width: 100%; appearance: auto; }
         var ti = el('tasbihTarget');
         if (document.activeElement !== ti) ti.value = tasbih.target > 0 ? tasbih.target : '';
     }
-
     el('tasbihTap').addEventListener('click', function () {
         var was = groupAchieved('tasbih');
         tasbih.count++;
@@ -1649,7 +1596,6 @@ select.input { width: 100%; appearance: auto; }
         renderTasbih();
         renderSummary();
     });
-
     // ---------- مجموعات الأذكار الجاهزة ----------
     var DGKEY = 'dhikrgroups.v1';
     var dhikrState = load(DGKEY, null);
@@ -1674,7 +1620,6 @@ select.input { width: 100%; appearance: auto; }
             persist(DGKEY, dhikrState);
         }
     }
-
     function renderGroup(g) {
         ensureDhikrToday();
         var doneCount = 0;
@@ -1708,11 +1653,9 @@ select.input { width: 100%; appearance: auto; }
         el('dhikrProg-' + g.id).textContent = doneCount === g.items.length ? '✅ خلصت كل الأذكار، تقبل الله' : 'خلصت ' + doneCount + ' من ' + g.items.length + ' أذكار النهاردة';
         el('gbar-' + g.id).style.width = Math.round(doneCount * 100 / g.items.length) + '%';
     }
-
     function renderDhikrGroups() {
         DHIKR_GROUPS.forEach(renderGroup);
     }
-
     DHIKR_GROUPS.forEach(function (g) {
         el('dhikr-' + g.id).addEventListener('click', function (e) {
             var btn = e.target.closest('button[data-gact]');
@@ -1743,9 +1686,8 @@ select.input { width: 100%; appearance: auto; }
             renderSummary();
         });
     });
-
     // ---------- أسماء الله الحسنى ----------
-    var NAMES_99 = [["الله", "الاسم الأعظم الجامع لكل صفات الكمال، وهو المعبود بحق وحده"], ["الرحمن", "الذي وسعت رحمته كل شيء، وهو اسم خاص بالله"], ["الرحيم", "الذي يوصل رحمته الخاصة لعباده المؤمنين"], ["الملك", "الذي له الملك كله، يتصرف فيه كيف يشاء"], ["القدوس", "المنزه عن كل نقص وعيب"], ["السلام", "الذي سلم من كل نقص، ومنه السلام والأمان لعباده"], ["المؤمن", "الذي صدق عباده وعده، ويؤمنهم من الظلم والخوف"], ["المهيمن", "الرقيب الحافظ الشاهد على كل شيء"], ["العزيز", "الغالب الذي لا يُقهر ولا يُغلب"], ["الجبار", "العالي الذي يجبر الكسير، ويقهر الجبابرة"], ["المتكبر", "المتعالي عن كل نقص وعن صفات الخلق"], ["الخالق", "الذي خلق كل شيء من العدم"], ["البارئ", "الذي أبدع الخلق وأتقن صنعه"], ["المصور", "الذي صور كل مخلوق على الشكل الذي شاء"], ["الغفار", "الذي يغفر الذنوب مهما كثرت وتكررت"], ["القهار", "الذي قهر كل شيء ودان له كل شيء"], ["الوهاب", "الذي يعطي بلا مقابل ولا حساب"], ["الرزاق", "الذي يرزق جميع الخلائق ويوصل أرزاقهم"], ["الفتاح", "الذي يفتح أبواب الرحمة والرزق، ويحكم بين عباده بالحق"], ["العليم", "الذي يعلم كل شيء، ظاهره وباطنه"], ["القابض", "الذي يقبض الرزق والأرواح بحكمته وعدله"], ["الباسط", "الذي يبسط الرزق والرحمة لمن يشاء"], ["الخافض", "الذي يخفض أهل الباطل والكبر"], ["الرافع", "الذي يرفع أهل الحق والإيمان درجات"], ["المعز", "الذي يهب العزة لمن يشاء"], ["المذل", "الذي يذل من يشاء بعدله وحكمته"], ["السميع", "الذي يسمع كل الأصوات والدعوات وإن خفيت"], ["البصير", "الذي يرى كل شيء وإن دق وصغر"], ["الحكم", "الحاكم الذي يحكم بين عباده بالعدل"], ["العدل", "الذي لا يظلم أحدا مثقال ذرة"], ["اللطيف", "الذي يلطف بعباده ويوصل لهم الخير من حيث لا يشعرون"], ["الخبير", "الذي يعلم دقائق الأمور وخفاياها"], ["الحليم", "الذي لا يعاجل العصاة بالعقوبة ويمهلهم"], ["العظيم", "الذي عظمت ذاته وصفاته فلا أعظم منه"], ["الغفور", "كثير المغفرة لمن تاب وأناب"], ["الشكور", "الذي يجازي على العمل القليل بالأجر الكبير"], ["العلي", "الذي علا فوق كل شيء ذاتا وقدرا وقهرا"], ["الكبير", "الذي كبر فلا شيء أكبر منه"], ["الحفيظ", "الذي يحفظ كل شيء، ويحفظ عباده المؤمنين"], ["المقيت", "الذي يوصل الأقوات والأرزاق لخلقه"], ["الحسيب", "الذي يحاسب عباده، وهو الكافي لمن توكل عليه"], ["الجليل", "ذو الجلال والعظمة والكمال"], ["الكريم", "كثير الخير والعطاء الذي لا ينفد"], ["الرقيب", "الذي لا يغيب عنه شيء أبدا"], ["المجيب", "الذي يجيب دعاء من دعاه"], ["الواسع", "الذي وسع علمه ورزقه ورحمته كل شيء"], ["الحكيم", "الذي يضع كل شيء في موضعه بحكمة بالغة"], ["الودود", "الذي يحب عباده الصالحين ويحبونه"], ["المجيد", "ذو المجد والشرف والكرم الواسع"], ["الباعث", "الذي يبعث الخلق يوم القيامة، وبعث الرسل بالهدى"], ["الشهيد", "الشاهد على كل شيء الذي لا يغيب عنه شيء"], ["الحق", "الثابت الذي لا شك في وجوده ووعده"], ["الوكيل", "الكافي لمن توكل عليه ووكّل إليه أمره"], ["القوي", "كامل القوة الذي لا يعجزه شيء"], ["المتين", "شديد القوة والثبات الذي لا يلحقه ضعف"], ["الولي", "الناصر المتولي لأمور عباده المؤمنين"], ["الحميد", "المستحق للحمد والثناء في كل حال"], ["المحصي", "الذي أحصى كل شيء عددا وعلما"], ["المبدئ", "الذي بدأ خلق كل شيء"], ["المعيد", "الذي يعيد الخلق بعد الموت للحساب"], ["المحيي", "الذي يهب الحياة لمن يشاء"], ["المميت", "الذي قدر الموت على عباده بحكمته"], ["الحي", "الدائم الحياة الكاملة الذي لا يموت"], ["القيوم", "القائم بنفسه الغني عن كل شيء، القائم على كل شيء"], ["الواجد", "الذي يجد كل ما يريد، الغني الذي لا يفتقر"], ["الماجد", "العظيم الكريم الواسع الفضل"], ["الواحد", "الذي لا شريك له ولا مثيل ولا ند"], ["الصمد", "السيد الذي يُقصد في كل حاجة، ولا يحتاج إلى أحد"], ["القادر", "الذي يقدر على كل شيء"], ["المقتدر", "كامل القدرة الذي لا يمتنع عليه شيء"], ["المقدم", "الذي يقدم من يشاء وما يشاء بحكمته"], ["المؤخر", "الذي يؤخر من يشاء وما يشاء بحكمته وعدله"], ["الأول", "الذي ليس قبله شيء"], ["الآخر", "الذي ليس بعده شيء"], ["الظاهر", "الذي ظهرت آياته وأدلته فعُرف بها، وليس فوقه شيء"], ["الباطن", "الذي يعلم السرائر والخفايا، وليس دونه شيء"], ["الوالي", "المتولي لأمور خلقه ملكا وتدبيرا"], ["المتعالي", "المتنزه عن كل نقص، العالي على خلقه"], ["البر", "كثير الإحسان والبر بعباده"], ["التواب", "الذي يقبل توبة التائبين مهما تكررت"], ["المنتقم", "الذي ينتقم من العصاة الظالمين بعدله"], ["العفو", "الذي يمحو الذنوب ويتجاوز عنها"], ["الرؤوف", "شديد الرحمة والرأفة بعباده"], ["مالك الملك", "الذي يؤتي الملك من يشاء وينزعه ممن يشاء"], ["ذو الجلال والإكرام", "ذو العظمة والكبرياء والفضل والإحسان"], ["المقسط", "العادل في حكمه وقضائه بين عباده"], ["الجامع", "الذي يجمع الخلائق ليوم الحساب، ويجمع كل متفرق"], ["الغني", "الذي لا يحتاج إلى أحد سواه"], ["المغني", "الذي يغني من يشاء من عباده"], ["المانع", "الذي يمنع ما يشاء بحكمته ورحمته"], ["الضار", "الذي يقدر الضر بمن يشاء بحكمته وعدله"], ["النافع", "الذي يقدر النفع لمن يشاء بحكمته ورحمته"], ["النور", "نور السماوات والأرض، الذي يهدي من يشاء لنوره"], ["الهادي", "الذي يهدي عباده للحق والرشاد"], ["البديع", "خالق الخلق ومبدعهم على غير مثال سابق"], ["الباقي", "الدائم الذي لا يفنى ولا يزول"], ["الوارث", "الذي يرث الأرض ومن عليها، وهو خير الوارثين"], ["الرشيد", "الذي أرشد الخلق وأحكم تدبيره بلا خطأ"], ["الصبور", "الذي لا يعاجل العصاة بالعقوبة ويمهلهم"]];
+    
     var NAMES_KEY = 'names.v1';
     var NP_PRESETS = [100, 300, 500, 700, 1000];
     var NT_START = [2026, 12, 9];   // أول يوم: اسم واحد كل يوم
@@ -1754,7 +1696,6 @@ select.input { width: 100%; appearance: auto; }
     var npIdx = -1;
     var npUndo = null;
     var npUndoTimer = null;
-
     function namesSave() { persist(NAMES_KEY, namesState); }
     function nameState(i) {
         var s = namesState[i];
@@ -1774,7 +1715,6 @@ select.input { width: 100%; appearance: auto; }
         return d < 0 ? 0 : d;
     }
     function todayNameIdx() { return dayNumber() % NAMES_99.length; }
-
     function renderNamesToday() {
         var i = todayNameIdx();
         var s = nameState(i);
@@ -1782,7 +1722,6 @@ select.input { width: 100%; appearance: auto; }
         el('ntExp').textContent = NAMES_99[i][1];
         el('ntOpen').textContent = s.done > 0 || s.count > 0 ? '✅ كمّل ذكر ' + NAMES_99[i][0] : 'افتح الاسم واذكر بيه';
     }
-
     function arNum(n) {
         return String(n).replace(/[0-9]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[d]; });
     }
@@ -1800,10 +1739,11 @@ select.input { width: 100%; appearance: auto; }
     });
     el('namesSearch').addEventListener('input', function () { renderNames(el('namesSearch').value); });
     el('ntOpen').addEventListener('click', function () { openName(todayNameIdx()); });
-
     // ---------- صفحة الاسم: المعنى والمصدر والعدّاد ----------
-    var NP_SRC = 'المصدر: <a href="https://media.rasoulallah.net/our_library/noor_book/tafser_smaa_allah_ahosna.pdf" target="_blank" rel="noopener">تفسير أسماء الله الحسنى — السعدي</a> · <a href="https://shamela.ws/book/96493" target="_blank" rel="noopener">شرح أسماء الله الحسنى — القحطاني</a>';
-
+    var NP_BOOK = 'https://shamela.ws/book/6465';
+    function npSrcHtml(nm) {
+        return '<a href="' + NP_BOOK + '" target="_blank" rel="noopener">المقصد الأسنى — الغزالي</a> · ص' + nm[3];
+    }
     function openName(i, fromPop) {
         if (!(i >= 0 && i < NAMES_99.length)) return;
         npIdx = i;
@@ -1825,8 +1765,8 @@ select.input { width: 100%; appearance: auto; }
         var s = nameState(i);
         el('npPos').textContent = 'الاسم ' + arNum(i + 1) + ' من ' + arNum(NAMES_99.length);
         el('npName').textContent = nm[0];
-        el('npDef').textContent = nm[1];
-        el('npSrc').innerHTML = NP_SRC;
+        el('npDef').innerHTML = '<span>' + nm[1] + '</span>' + (nm[2] ? '<span class="hazz"><b>حظك من الاسم ← </b>' + nm[2] + '</span>' : '');
+        el('npSrc').innerHTML = npSrcHtml(nm);
         el('npTap').textContent = s.count;
         el('npTap').className = s.count >= s.target ? 'tasbih-btn tasbih-done' : 'tasbih-btn';
         el('npProg').textContent = s.count >= s.target
@@ -1913,7 +1853,6 @@ select.input { width: 100%; appearance: auto; }
         try { st = history.state; } catch (e) {}
         if (st && st.app && typeof st.name === 'number') { history.back(); } else { closeName(); }
     });
-
     // ---------- الفروض والنوافل ----------
     var SALAH_KEY = 'salah.v1';
     var salahState = load(SALAH_KEY, null);
@@ -1968,7 +1907,6 @@ select.input { width: 100%; appearance: auto; }
             if (btn) salahToggle(btn.getAttribute('data-skind'), btn.getAttribute('data-skey'));
         });
     });
-
     // ---------- التنقل بين أقسام العبادات ----------
     var ISUBS = ['adhkar', 'farod', 'nawafil'];
     function switchIbadat(sub) {
@@ -1981,7 +1919,6 @@ select.input { width: 100%; appearance: auto; }
         var btn = e.target.closest('button[data-isub]');
         if (btn) switchIbadat(btn.getAttribute('data-isub'));
     });
-
     // ---------- التنقل الداخلي في قسم الأذكار ----------
     var SUBS = ['tasbih', 'sabah', 'masaa', 'sleep', 'mine', 'hamn', 'manzil', 'khulaa', 'karb', 'nabi', 'istikhara', 'quran', 'names'];
     function switchSub(sub) {
@@ -1996,7 +1933,6 @@ select.input { width: 100%; appearance: auto; }
         var btn = e.target.closest('button[data-sub]');
         if (btn) switchSub(btn.getAttribute('data-sub'));
     });
-
     // ---------- عرض تجريبي للتصميم فقط عند #demo ----------
     if (location.hash.indexOf('#demo') === 0 && tasks.length === 0) {
         tasks = [
@@ -2011,8 +1947,6 @@ select.input { width: 100%; appearance: auto; }
         var counts = {}; counts[todayKey()] = 33;
         awrad = [{ id: 'w1', name: 'الاستغفار', target: 100, counts: counts }, { id: 'w2', name: 'أذكار الصباح', target: 1, counts: {} }];
     }
-
-
     // ===================== الختمة: مصحف المدينة =====================
     var KH_TOTAL = 604;
     var KH_CACHE = 'mushaf-pages-v1';
@@ -2022,7 +1956,6 @@ select.input { width: 100%; appearance: auto; }
     var kh = load('khatma.v1', null);
     if (!kh || typeof kh.last !== 'number') kh = { last: 1, max: 1, khatmas: 0, dl: 0 };
     var khDlRunning = false;
-
     function khSave() { persist('khatma.v1', kh); }
     function khUrl(n) { return KH_IMG + ('00' + n).slice(-3) + '.png'; }
     function khSurahOf(n) {
@@ -2130,7 +2063,6 @@ select.input { width: 100%; appearance: auto; }
         }
         step();
     }
-
     (function khInit() {
         var sl = el('surahList');
         var sh = '';
@@ -2174,8 +2106,6 @@ select.input { width: 100%; appearance: auto; }
         });
         el('dlAll').addEventListener('click', khDownloadAll);
     })();
-
-
     // ===================== النسخة الاحتياطية =====================
     var BACKUP_KEYS = ['tasks.v1', 'habits.v1', 'journal.v1', 'awrad.v1', 'tasbih.v1', 'dhikrgroups.v1', 'khatma.v1', 'achievements.v1', 'salah.v1'];
     function backupDoExport() {
@@ -2220,9 +2150,7 @@ select.input { width: 100%; appearance: auto; }
         if (this.files && this.files[0]) backupDoImport(this.files[0]);
         this.value = '';
     });
-
     var demoView = location.hash.match(/^#demo-(habits|achieve|awrad|khatma)$/);
-
     function renderAll() {
         renderTasks();
         renderHabits();
@@ -2236,7 +2164,6 @@ select.input { width: 100%; appearance: auto; }
         renderKhatmaHome();
         renderDate();
     }
-
     if ('serviceWorker' in navigator) {
         navigator.serviceWorker.register('sw.js').catch(function () {});
         // عند وصول نسخة جديدة من التطبيق، حدّث الصفحة مرة واحدة تلقائياً
@@ -2247,10 +2174,9 @@ select.input { width: 100%; appearance: auto; }
             location.reload();
         });
     }
-
     renderAll();
     if (demoView) switchView(demoView[1]);
 })();
 </script>
 </body>
-  </html>
+</html>
