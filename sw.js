@@ -1,10 +1,11 @@
-var CACHE = 'mohamed-tasks-v18';
+var CACHE = 'mohamed-tasks-v19';
 var MUSHAF = 'mushaf-pages-v1';
 var ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
-  './icon.svg'
+  './icon.svg',
+  './names.js'
 ];
 
 self.addEventListener('install', function (event) {
