@@ -317,6 +317,7 @@ textarea.input { min-height: 140px; resize: vertical; }
 select.input { width: 100%; appearance: auto; }
         .npdef .hazz{display:block;margin-top:12px;padding-top:10px;border-top:1px dashed rgba(0,0,0,.15);font-size:.95em}
         .npdef .hazz b{opacity:.75}
+        .npdef .hazz-none{opacity:.65;font-size:.9em;border-top-style:dotted}
 </style>
 </head>
 <body>
@@ -1765,7 +1766,7 @@ select.input { width: 100%; appearance: auto; }
         var s = nameState(i);
         el('npPos').textContent = 'الاسم ' + arNum(i + 1) + ' من ' + arNum(NAMES_99.length);
         el('npName').textContent = nm[0];
-        el('npDef').innerHTML = '<span>' + nm[1] + '</span>' + (nm[2] ? '<span class="hazz"><b>حظك من الاسم ← </b>' + nm[2] + '</span>' : '');
+        el('npDef').innerHTML = '<span>' + nm[1] + '</span>' + (nm[2] ? '<span class="hazz"><b>حظك من الاسم ← </b>' + nm[2] + '</span>' : '<span class="hazz hazz-none">الغزالي ذكر معنى الاسم بس، وما ذكرش حظ العبد منه.</span>');
         el('npSrc').innerHTML = npSrcHtml(nm);
         el('npTap').textContent = s.count;
         el('npTap').className = s.count >= s.target ? 'tasbih-btn tasbih-done' : 'tasbih-btn';
@@ -2179,4 +2180,4 @@ select.input { width: 100%; appearance: auto; }
 })();
 </script>
 </body>
-</html>
+    </html>
