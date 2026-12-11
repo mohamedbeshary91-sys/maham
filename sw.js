@@ -75,3 +75,5 @@ self.addEventListener('fetch', function (event) {
     })
   );
 });
+
+/* v21 rebuild trigger */
