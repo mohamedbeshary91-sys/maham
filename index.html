@@ -1766,7 +1766,7 @@ select.input { width: 100%; appearance: auto; }
         var s = nameState(i);
         el('npPos').textContent = 'الاسم ' + arNum(i + 1) + ' من ' + arNum(NAMES_99.length);
         el('npName').textContent = nm[0];
-        el('npDef').innerHTML = '<span>' + nm[1] + '</span>' + (nm[2] ? '<span class="hazz"><b>حظك من الاسم ← </b>' + nm[2] + '</span>' : '<span class="hazz hazz-none">الغزالي ذكر معنى الاسم بس، وما ذكرش حظ العبد منه.</span>');
+        el('npDef').innerHTML = '<span>' + nm[1] + '</span>' + (nm[2] ? '<span class="hazz"><b>التخلق بالاسم ← </b>' + nm[2] + '</span>' : '<span class="hazz hazz-none">الغزالي ذكر معنى الاسم بس، وما ذكرش حظ العبد منه.</span>');
         el('npSrc').innerHTML = npSrcHtml(nm);
         el('npTap').textContent = s.count;
         el('npTap').className = s.count >= s.target ? 'tasbih-btn tasbih-done' : 'tasbih-btn';
@@ -2180,4 +2180,4 @@ select.input { width: 100%; appearance: auto; }
 })();
 </script>
 </body>
-    </html>
+                                                                </html>
